@@ -1,0 +1,26 @@
+{preload_replace:ad_channel="adplacement"}
+{preload_replace:ad_template_group="artpractical"}
+<div id="sidebar">
+	<div id="sidebarSubscribe">
+		<h4>Subscribe to Newsletter</h4>
+		{exp:mailinglist:form list="ap_list"}
+			<div>
+			<input type="text" name="email" class="inputEmail" value="{email}">
+			<input type="submit" value="GO" class="butSubmit">
+			</div>
+		{/exp:mailinglist:form}
+		
+	</div>
+	<div id="sidebarAds">
+	{exp:channel:entries channel="{ad_channel}" orderby="ad_location" sort="asc" limit="15" disable="categories|category_fields|member_data" cache="no" dynamic="off"}
+	<div id="AdLocation{ad_location}">
+	{parents field="ad_position" orderby="random" cache="no" }
+		<a href="http://{parents:ad_url}" onclick="target='newwindow'"><img src="{parents:ad_image}" alt="{parents:title}"></a>
+		{if parents:no_results}
+		<div id="No Ads in this position"></div>
+		{/if}
+	{/parents}
+	</div>
+	{/exp:channel:entries}
+	</div>
+</div>

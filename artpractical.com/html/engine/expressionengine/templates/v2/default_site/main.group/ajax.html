@@ -1,0 +1,15 @@
+{if segment_2 && segment_2 == "search"} 
+	{if segment_3}
+		{if segment_3 == "venues"}
+			{"items": [{exp:search_fields search:title="{segment_4}" channel="venues" min_length="2" parse="inward"}{exp:channel:entries entry_id="{search_results}" disable="member_data|categories" dynamic="no" limit="500" backspace="1"}{"id":{entry_id},"title":{exp:json_encode}{title}{/exp:json_encode}},{/exp:channel:entries}{/exp:search_fields}]}
+		{/if}
+
+		{if segment_3 == "people"}
+			{"items": [{exp:search_fields search:title="{segment_4}" channel="people" min_length="2" parse="inward"}{exp:channel:entries entry_id="{search_results}" disable="member_data|categories" dynamic="no" limit="500" backspace="1"}{"id":{entry_id},"title":{exp:json_encode}{title}{/exp:json_encode}},{/exp:channel:entries}{/exp:search_fields}]}
+		{/if}
+
+		{if segment_3 == "events"}
+			{embed="embeds/.events_search_results" segment="{segment_4}"}
+		{/if}
+	{/if}
+{/if}	

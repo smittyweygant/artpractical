@@ -1,0 +1,28 @@
+{exp:channel:entries channel="columns_page" limit="1" disable="member_data|pagination"}
+
+	{embed="embeds/.global_head" url_title="{url_title}"}
+
+
+{cf_columnsp_featured show_future_entries="yes"}
+
+	{embed="embeds/.columns_featured" url_title="{cf_columnsp_featured:url_title}"}
+
+{/cf_columnsp_featured}
+
+
+		<div id="main">
+
+			{embed="embeds/.columns_columns"}
+
+
+			{embed="embeds/.global_ads" category_id="75"}
+
+
+			{embed="embeds/.columns_categories"}
+
+		</div>
+
+
+	{embed="embeds/.global_foot"}
+
+{/exp:channel:entries}

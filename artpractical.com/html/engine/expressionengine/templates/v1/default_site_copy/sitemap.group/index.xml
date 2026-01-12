@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+   <sitemap>
+		<loc>{site_url}issues/</loc>
+		<lastmod>{current_time format="%Y-%m-%d"}</lastmod>
+   </sitemap>
+   <sitemap>
+		<loc>{site_url}features/</loc>
+		<lastmod>{current_time format="%Y-%m-%d"}</lastmod>
+   </sitemap>
+   <sitemap>
+		<loc>{site_url}reviews/</loc>
+		<lastmod>{current_time format="%Y-%m-%d"}</lastmod>
+   </sitemap>
+   <sitemap>
+		<loc>{site_url}shotgun_reviews/</loc>
+		<lastmod>{current_time format="%Y-%m-%d"}</lastmod>
+   </sitemap>
+   <sitemap>
+		<loc>{site_url}news/</loc>
+		<lastmod>{current_time format="%Y-%m-%d"}</lastmod>
+   </sitemap>
+   <sitemap>
+		<loc>{site_url}contributors/</loc>
+		<lastmod>{current_time format="%Y-%m-%d"}</lastmod>
+	</sitemap> 
+   <sitemap>
+		<loc>{site_url}events/</loc>
+		<lastmod>{current_time format="%Y-%m-%d"}</lastmod>
+   </sitemap>
+	<sitemap>
+		<loc>{site_url}pages/</loc>
+		<lastmod>{current_time format="%Y-%m-%d"}</lastmod>
+	</sitemap>
+</sitemapindex>

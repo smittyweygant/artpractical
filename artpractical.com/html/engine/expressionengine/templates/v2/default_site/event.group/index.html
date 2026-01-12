@@ -1,0 +1,142 @@
+{exp:channel:entries channel="events" limit="1" disable="member_data|pagination" url_title="{segment_2}"}
+
+{embed="embeds/.global_head" url_title="{url_title}"}
+
+		<div id="main">
+			<article class="article article-event">
+				<aside class="aside">
+					{s_article_share}
+				</aside>
+				<header>
+					<h2>Event</h2>
+					<h1>{title}<a href="{site_url}event/post" class="post">Post an Event »</a></h1>
+{exp:gwcode_categories entry_id="{entry_id}" style="linear" show="not 43"}
+					<span class="author">{cat_name}</span>
+{/exp:gwcode_categories}
+
+
+			{parents field="cf_reviews_events"}
+				{if parents:count == "1"}
+					<a href="{site_url}review/{parents:url_title}" class="read-more">Read Our Review »</a>
+				{/if}
+			{/parents}
+
+					{if "{categories show='43'}Y{/categories}" != ""}
+						<span class="pick-icon">pick</span>
+					{/if}
+
+				</header>
+				<div class="visual">
+
+					<div class="gallery-info">
+{cf_events_venues}
+						<h3>{cf_events_venues:title}</h3>
+						<em class="date">{cf_events_dates:start_date format="%F %j"} - {cf_events_dates:end_date format="%F %j, %Y"}</em>
+						<h2>Info</h2>
+						<ul>
+							
+								<li>
+									<a href="{cf_events_venues:cf_venues_website}" target="_blank">
+										{cf_events_venues:cf_venues_website}
+									</a>
+								</li>
+							
+							
+								<li>
+									{cf_events_venues:cf_venues_phone}
+								</li>
+							
+						</ul>
+						<address>
+
+								<span>{cf_events_venues:cf_venues_address}</span>
+								{if cf_events_venues:cf_venues_address_2}<span>{cf_events_venues:cf_venues_address_2}</span>{/if}
+								<span>{cf_events_venues:cf_venues_city}, {cf_events_venues:cf_venues_state} {cf_events_venues:cf_venues_zip}</span>
+
+						</address>
+						<a target="_blank" href="https://maps.google.com/maps?q={cf_events_venues:title}, {cf_events_venues:cf_venues_address}, {cf_events_venues:cf_venues_city}, {cf_events_venues:cf_venues_zip}, {cf_events_venues:cf_venues_state}" class="map">Google Map »</a>
+						{if cf_events_venues:count < cf_events_venues:total_results}
+						<br/><br/>
+						{/if}
+{/cf_events_venues}
+
+{if cf_events_reception == 'y'}
+						<br/><br/>
+						<h2>Reception</h2>
+						<em class="date">{cf_events_reception_dates:start_date format="%F %j, %Y"}</em>
+						<em class="date">{cf_events_reception_dates:start_time format="%g:%i %a"} to {cf_events_reception_dates:end_time format="%g:%i %a"}</em>
+{/if}						
+					</div>
+
+
+	{if cf_events_image_1}
+		<img src="{cf_events_image_1}" alt="{title}" width="600" />
+		<strong class="title">{cf_events_image_1_caption}</strong>
+	{if:else}
+		{cf_events_images}
+			{if row_count == "1"}	
+						<img src="{image}" alt="{title}" />
+						{exp:eehive_hacksaw allow="<span><a><b><em><i><strong>"}
+						<strong class="title">{caption}</strong>
+						{/exp:eehive_hacksaw}
+			{/if}
+		{/cf_events_images}
+	{/if}
+
+				</div>
+
+{cf_events_description}
+
+
+	{cf_events_images}
+		{if row_count != "1"}	
+				<div class="visual">
+					<img src="{image}" alt="{title}" />
+					{exp:eehive_hacksaw allow="<span><a><b><em><i><strong>"}
+					<span class="title">{caption}</span>
+					{/exp:eehive_hacksaw}
+				</div>
+		{/if}
+	{/cf_events_images}
+	
+	
+	
+	{cf_events_additional_events}
+		{if cf_events_additional_events:count == 1}
+		<ol class="additional-events">
+		{/if}
+			<li>
+				{if cf_events_additional_events:title}<h4>{cf_events_additional_events:title}</h4>{/if}
+				{if cf_events_additional_events:venue}<span class="venue">{cf_events_additional_events:venue}</span>{/if}
+				{if cf_events_additional_events:start_date OR cf_events_additional_events:end_date}<span class="dates">{cf_events_additional_events:start_date format="%n/%j/%Y"}{if cf_events_additional_events:end_date} - {cf_events_additional_events:end_date format="%n/%j/%Y"}{/if}</span>{/if}
+				{if cf_events_additional_events:category}<span class="category">{cf_events_additional_events:category}</span>{/if}
+			</li>
+		{if cf_events_additional_events:count == cf_events_additional_events:total_results}
+		</ol>
+		{/if}
+	{/cf_events_additional_events}	
+
+			</article>
+			
+			{cf_events_related_relations}
+
+				{if cf_events_related_relations:count ==  1}
+				<div class="event-related-events">
+					<aside class="aside"><h2>Related Events</h2></aside>
+					<div class="related-events">
+						<div class="results-list">
+				{/if}
+				{embed="embeds/.event_related_event" event="{cf_events_related_relations:entry_id}"}
+				{if cf_events_related_relations:count == cf_events_related_relations:total_results}
+						</div>
+					</div>
+				</div>
+				{/if}
+
+			{/cf_events_related_relations}
+		</div>
+
+
+{embed="embeds/.global_foot"}
+
+{/exp:channel:entries}

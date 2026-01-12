@@ -1,0 +1,49 @@
+{if count == "1"}
+			<section class="box">
+				<h2>Related Content</h2>
+				<div class="text">
+					<ul class="posts-list">
+{/if}
+{if count < 4}
+{if channel_short_name == "columns"}
+						<li>
+							{cf_columns_images}{if cover == "y"}
+							<a href="{title_permalink='column'}" class="visual">
+								<img src="{image:194_109}" alt="{title}" />
+							</a>
+							{/if}{/cf_columns_images}
+							<h3><a href="{title_permalink='column'}">{title}</a></h3>
+							<em class="author">By {cf_columns_authors}{cf_columns_authors:title} {/cf_columns_authors}</em>
+						</li>
+{/if}
+{if channel_short_name == "features"}
+						<li>
+							{cf_features_images}{if cover == "y"}
+							<a href="{title_permalink='feature'}" class="visual">
+								<img src="{image:194_109}" alt="{title}" />
+							</a>
+							{/if}{/cf_features_images}
+							<h3><a href="{title_permalink='feature'}">{title}</a></h3>
+							<em class="author">By {cf_features_authors}{cf_features_authors:title} {/cf_features_authors}</em>
+						</li>
+{/if}
+{if channel_short_name == "reviews"}
+						<li>
+							{cf_reviews_images}{if cover == "y"}
+							<a href="{title_permalink='review'}" class="visual">
+								<img src="{image:194_109}" alt="{title}" />
+							</a>
+							{/if}{/cf_reviews_images}
+							<h3><a href="{title_permalink='review'}">{title}</a></h3>
+							<em class="author">By {cf_reviews_authors}{cf_reviews_authors:title} {/cf_reviews_authors}</em>
+						</li>
+{/if}
+
+{/if}
+
+{if count == total_results}
+
+					</ul>
+				</div>
+			</section>
+{/if}

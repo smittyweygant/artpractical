@@ -1,0 +1,34 @@
+			<section class="posts-holder">
+				<header>
+					<a href="{site_url}archive/search/eyJyZXN1bHRfcGFnZSI6ImFyY2hpdmVcL3NlYXJjaCIsImNhdGVnb3J5IjoiMjEiLCJjb2xsZWN0aW9uIjoiNCJ9/" class="more">For More Reviews »</a>
+				</header>
+				<h2 class="green">Reviews</h2>
+
+				<div class="holder">
+{exp:channel:entries 
+	channel="reviews" 
+	limit="12" 
+	disable="member_data|pagination" 
+	dynamic="no"
+	start_on="2013-09-01 00:00"}
+
+							<div class="post">
+								<a href="{title_permalink="review"}" class="visual">
+									<img src="{cf_reviews_images}{if row_count == "1" AND cover == "y"}{image:220_124}{/if}{/cf_reviews_images}" alt="{title}" width="173" height="97" />
+								</a>
+								<div class="text">
+								{if "{categories}{category_url_title}{/categories}" == "review_shotgun"}
+									<img src="{site_url}assets/images/ico02.png" class="ico" alt="Shotgun Review" />
+								{/if}
+									<em class="author">By {cf_reviews_authors backspace="2"}{cf_reviews_authors:title}, {/cf_reviews_authors}</em>
+									<h4><a href="{title_permalink="review"}">{title}</a></h4>
+									<span class="type">{cf_reviews_venues}{cf_reviews_venues:title}{/cf_reviews_venues}</span>									
+								</div>
+							</div>
+{/exp:channel:entries}
+
+					</div>
+			</section>
+
+
+

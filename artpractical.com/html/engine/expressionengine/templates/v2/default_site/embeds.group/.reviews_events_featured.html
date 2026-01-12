@@ -1,0 +1,18 @@
+		<div class="intro">
+{exp:channel:entries 
+	channel="reviews" 
+	url_title="{embed:url_title}" 
+	limit="1" 
+	disable="member_data|pagination" 
+	dynamic="no"
+	show_future_entries="yes"}
+			<img src="{cf_reviews_images}{if row_count == "1" AND cover == "y"}{image:1024_427}{/if}{/cf_reviews_images}" alt="{title}" />
+			<header class="slide-heading">
+				<strong class="title title-review">Focus on</strong>
+				<h1>
+					<a href="{title_permalink="review"}">{title}</a>
+				</h1>
+				<em class="author">by {cf_reviews_authors backspace="2"}{cf_reviews_authors:title}, {/cf_reviews_authors}</em>
+			</header>
+{/exp:channel:entries}
+		</div>

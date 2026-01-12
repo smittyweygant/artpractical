@@ -1,0 +1,19 @@
+#nav .slide .drop {
+	left:auto !important;
+	top:auto !important;
+	position:static !important;
+}
+.slide-heading,
+.slideshow .text {
+	background:#fff;
+}
+.slideshow .slide.slide-text img {
+	filter: alpha(opacity=6);
+	height:1%;
+}
+
+body.postEventPage.inline-form-visible #main > .row:before,
+body.postEventPage.inline-form-visible #main-form > .row:before,
+body.postEventPage.inline-form-visible #post-event-form > .row:before {
+	background: url('../images/inline-form-cover-bg.png') repeat top left;
+}

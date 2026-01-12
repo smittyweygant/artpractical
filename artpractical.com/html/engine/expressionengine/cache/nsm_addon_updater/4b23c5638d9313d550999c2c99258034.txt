@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:ee_addon="http://gotolow.com/addons#rss-xml">
+
+ <channel>
+  <title>Low Search | Changelog</title>
+  <link>http://gotolow.com/addons/low-search/changelog</link>
+  <atom:link href="http://gotolow.com/addons/low-search/feed" rel="self" type="application/rss+xml" />
+  <description>Low Search | Changelog</description>
+  
+  <item>
+   <title>Low Search 6.2.1</title>
+   <ee_addon:version>6.2.1</ee_addon:version>
+   <link>http://gotolow.com/addons/low-search</link>
+   <guid>http://gotolow.com/addons/low-search/changelog#v6.2.1</guid>
+   <pubDate>1592307420</pubDate>
+   <description><![CDATA[<ul><li>Fixed a bug that could occur when using SQL parameters</li>
+<li>Fixed deprecation message when using low_search_no_results</li>
+<li>Fixed a bug where an error appeared after removing a shortcut</li>
+<li>Fixed a bug where exact matching would not work in some cases</li></ul>]]></description>
+  </item>
+  
+  <item>
+   <title>Low Search 6.2.0</title>
+   <ee_addon:version>6.2.0</ee_addon:version>
+   <link>http://gotolow.com/addons/low-search</link>
+   <guid>http://gotolow.com/addons/low-search/changelog#v6.2.0</guid>
+   <pubDate>1552121280</pubDate>
+   <description><![CDATA[<ul><li>Improved categories filter to better combine inclusion and exclusion between groups</li>
+<li>Allow for disabling filters in the Results tag</li>
+<li>Fixed a bug that could occur with the Popular tag and MySQL 5.7+</li>
+<li>Fixed a bug where the category_group param would target category IDs (this time for real)</li>
+<li>Removed references to deprecated API methods</li></ul>]]></description>
+  </item>
+  
+  <item>
+   <title>Low Search 6.1.3</title>
+   <ee_addon:version>6.1.3</ee_addon:version>
+   <link>http://gotolow.com/addons/low-search</link>
+   <guid>http://gotolow.com/addons/low-search/changelog#v6.1.3</guid>
+   <pubDate>1544728200</pubDate>
+   <description><![CDATA[<ul><li>Fixed a bug where an error could occur when using the Relationships filter with URL titles</li></ul>]]></description>
+  </item>
+  
+  <item>
+   <title>Low Search 6.1.2</title>
+   <ee_addon:version>6.1.2</ee_addon:version>
+   <link>http://gotolow.com/addons/low-search</link>
+   <guid>http://gotolow.com/addons/low-search/changelog#v6.1.2</guid>
+   <pubDate>1527493920</pubDate>
+   <description><![CDATA[<ul><li>Fixed a bug where a MySQL error could occur when saving an entry without categories while the collection has weighted category fields</li></ul>]]></description>
+  </item>
+  
+  <item>
+   <title>Low Search 6.1.1</title>
+   <ee_addon:version>6.1.1</ee_addon:version>
+   <link>http://gotolow.com/addons/low-search</link>
+   <guid>http://gotolow.com/addons/low-search/changelog#v6.1.1</guid>
+   <pubDate>1527165360</pubDate>
+   <description><![CDATA[<ul><li>Fixed a bug where the from/to values in the ranges filter could be reversed</li></ul>]]></description>
+  </item>
+  
+  <item>
+   <title>Low Search 6.1.0</title>
+   <ee_addon:version>6.1.0</ee_addon:version>
+   <link>http://gotolow.com/addons/low-search</link>
+   <guid>http://gotolow.com/addons/low-search/changelog#v6.1.0</guid>
+   <pubDate>1526281740</pubDate>
+   <description><![CDATA[<ul><li>Added a workaround for <a href="https://expressionengine.com/support/bugs/23565/getting-entry-in-after_channel_entry_save-hook-from-db-gives-old-values-for-new-fields">another EE4 quirk</a></li>
+<li>Fixed a bug where weighted custom category fields weren’t added to the index</li></ul>]]></description>
+  </item>
+  
+  <item>
+   <title>Low Search 6.0.1</title>
+   <ee_addon:version>6.0.1</ee_addon:version>
+   <link>http://gotolow.com/addons/low-search</link>
+   <guid>http://gotolow.com/addons/low-search/changelog#v6.0.1</guid>
+   <pubDate>1518425520</pubDate>
+   <description><![CDATA[<ul><li>Added a workaround for <a href="https://expressionengine.com/support/bugs/23467/fetching-partial-data-from-model-wields-inconsistent-results">this EE4 quirk</a></li>
+<li>Fixed a bug where the category_groups param would target category IDs</li></ul>]]></description>
+  </item>
+  
+  <item>
+   <title>Low Search 6.0.0</title>
+   <ee_addon:version>6.0.0</ee_addon:version>
+   <link>http://gotolow.com/addons/low-search</link>
+   <guid>http://gotolow.com/addons/low-search/changelog#v6.0.0</guid>
+   <pubDate>1512432000</pubDate>
+   <description><![CDATA[<ul><li>EE4 compatibility</li>
+<li>Make Field Search filter more MSM compatible</li>
+<li>Fixed a bug where the edit date was still saved in the silly EE2 format</li></ul>]]></description>
+  </item>
+  
+  <item>
+   <title>Low Search 5.2.1</title>
+   <ee_addon:version>5.2.1</ee_addon:version>
+   <link>http://gotolow.com/addons/low-search</link>
+   <guid>http://gotolow.com/addons/low-search/changelog#v5.2.1</guid>
+   <pubDate>1518425520</pubDate>
+   <description><![CDATA[<ul><li>Fixed a bug where the category_groups param would target category IDs</li></ul>]]></description>
+  </item>
+  
+  <item>
+   <title>Low Search 5.2.0</title>
+   <ee_addon:version>5.2.0</ee_addon:version>
+   <link>http://gotolow.com/addons/low-search</link>
+   <guid>http://gotolow.com/addons/low-search/changelog#v5.2.0</guid>
+   <pubDate>1498521600</pubDate>
+   <description><![CDATA[<ul><li>Added support for category_url_titles in the Categories filter</li>
+<li>Improved the Relationships filter to better handle excluding entries</li>
+<li>Devs: added <a href="http://gotolow.com/addons/low-search/docs/anatomy#exclude-method">exclude method</a> to Filter API</li>
+<li>Removed the <code>low_search_native_categories</code> hidden config var (now on by default)</li></ul>]]></description>
+  </item>
+  
+ </channel>
+ 
+</rss>
+
+

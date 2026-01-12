@@ -1,0 +1,300 @@
+{preload_replace:my_channel="issues"}
+{preload_replace:my_template_group="artpractical"}
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset={charset}">
+{exp:nsm_better_meta:template}
+{exp:channel:entries channel="{my_channel}" orderby="date" sort="desc" limit="1" disable="categories|category_fields|member_data"}
+{meta_og_image_snippet}
+{/exp:channel:entries}
+<link rel='stylesheet' type='text/css' media='screen' href='{site_url}screen/'>
+{embed="artpractical/scripts_events"}
+</head>
+
+<body id="bodyIndex">
+{embed="artpractical/body_scripts"}
+<div id="wrapper">
+	<div id="header">
+		{embed="artpractical/navigation"}
+	</div>
+	{embed="artpractical/precontent"}
+	<div id="main">
+
+		<div id="content">
+			<div id="colOne">
+				<div class="panelIssue">			
+					{exp:channel:entries channel="{my_channel}" orderby="date" sort="desc" limit="1" disable="categories|category_fields|member_data"}
+						<h2><a href="{title_permalink='current'}">Current Issue</a></h2>
+						<h3><a href="{title_permalink='current'}"><span>{issueNumber} /</span> {if IssueHTMLTitle != "" }{IssueHTMLTitle}{if:else}{title}{/if}</a></h3>
+						<a href="{title_permalink='current'}"><img src="{issueImage}" alt="{title}"></a>
+						{issueDescription}
+					{/exp:channel:entries}
+				</div>
+				<h2><a href="/past">Previous Issues</a></h2>
+				{exp:channel:entries channel="{my_channel}" orderby="date" sort="desc" offset="1" limit="2" disable="categories|category_fields|member_data"}
+
+				<div class="panelIssue">
+						<h3><a href="{title_permalink='issue'}"><span>{issueNumber} /</span> {title}</a></h3>
+						{if issueFeatureOne != "0"}
+							<h4>Features</h4>
+						{/if}
+						{related_entries id="issueFeatureOne"}
+							<h4><a href="{title_permalink='feature''}">{title}</a></h4>
+						{/related_entries}
+						{related_entries id="issueFeatureTwo"}
+							<h4><a href="{title_permalink='feature''}">{title}</a></h4>
+						{/related_entries}
+						{related_entries id="issueFeatureThree"}
+							<h4><a href="{title_permalink='feature''}">{title}</a></h4>
+						{/related_entries}
+						{related_entries id="issueFeatureFour"}
+							<h4><a href="{title_permalink='feature''}">{title}</a></h4>
+						{/related_entries}
+						{related_entries id="issueFeatureFive"}
+							<h4><a href="{title_permalink='feature''}">{title}</a></h4>
+						{/related_entries}
+						{related_entries id="issueFeatureSix"}
+							<h4><a href="{title_permalink='feature''}">{title}</a></h4>
+						{/related_entries}
+						{related_entries id="issueFeatureSeven"}
+							<h4><a href="{title_permalink='feature''}">{title}</a></h4>
+						{/related_entries}
+						{related_entries id="issueFeatureEight"}
+							<h4><a href="{title_permalink='feature''}">{title}</a></h4>
+						{/related_entries}
+						{related_entries id="issueFeatureNine"}
+							<h4><a href="{title_permalink='feature''}">{title}</a></h4>
+						{/related_entries}
+						{related_entries id="issueFeatureTen"}
+							<h4><a href="{title_permalink='feature''}">{title}</a></h4>
+						{/related_entries}
+
+					{if featuresOnly != "No Reviews" AND featuresOnly != "No Reviews OR Shotguns"}
+						{if issueProfileOne !="0"}
+							<h4>Profiles and Reviews</h4>
+						{/if}
+						{related_entries id="issueProfileOne"}
+							<h4><a href="{title_permalink='profile''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+						{related_entries id="issueProfileTwo"}
+							<h4><a href="{title_permalink='profile''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+						{if issueReviewOne !="0" AND issueProfileOne == "0"}
+							<h4>Reviews</h4>
+						{/if}
+						{related_entries id="issueReviewOne"}
+							<h4><a href="{title_permalink='review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+						{related_entries id="issueReviewTwo"}
+							<h4><a href="{title_permalink='review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}				
+						{related_entries id="issueReviewThree"}
+							<h4><a href="{title_permalink='review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+						{related_entries id="issueReviewFour"}
+							<h4><a href="{title_permalink='review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+						{related_entries id="issueReviewFive"}
+							<h4><a href="{title_permalink='review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+						{related_entries id="issueReviewSix"}
+							<h4><a href="{title_permalink='review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+					{/if}
+
+					{if featuresOnly != "No Reviews OR Shotguns" AND featuresOnly != "No Shotguns"}
+						<h4>Shotgun Reviews</h4>
+						{related_entries id="issueShotgunOne"}
+							<h4><a href="{title_permalink='shotgun_review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+						{related_entries id="issueShotgunTwo"}
+							<h4><a href="{title_permalink='shotgun_review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+						{related_entries id="issueShotgunThree"}
+							<h4><a href="{title_permalink='shotgun_review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+						{related_entries id="issueShotgunFour"}
+							<h4><a href="{title_permalink='shotgun_review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+						{related_entries id="issueShotgunFive"}
+							<h4><a href="{title_permalink='shotgun_review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+						{related_entries id="issueShotgunSix"}
+							<h4><a href="{title_permalink='shotgun_review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+						{related_entries id="issueShotgunSeven"}
+							<h4><a href="{title_permalink='shotgun_review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+						{related_entries id="issueShotgunEight"}
+							<h4><a href="{title_permalink='shotgun_review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+						{related_entries id="issueShotgunNine"}
+							<h4><a href="{title_permalink='shotgun_review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+						{related_entries id="issueShotgunTen"}
+							<h4><a href="{title_permalink='shotgun_review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+						{related_entries id="issueShotgunEleven"}
+							<h4><a href="{title_permalink='shotgun_review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+						{related_entries id="issueShotgunTwelve"}
+							<h4><a href="{title_permalink='shotgun_review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+						{related_entries id="issueShotgunThirteen"}
+							<h4><a href="{title_permalink='shotgun_review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+						{related_entries id="issueShotgunFourteen"}
+							<h4><a href="{title_permalink='shotgun_review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+						{related_entries id="issueShotgunFifteen"}
+							<h4><a href="{title_permalink='shotgun_review''}">{title}</a></h4>
+							{if no_related_entries}
+							{/if}
+						{/related_entries}
+
+					{/if}
+
+				</div>
+				{/exp:channel:entries}
+
+			</div>
+			<!-- #colOne -->
+
+			<div id="colTwo">
+				<h2><a href="events/">Events</a></h2>
+				<div class="panelEvents">
+					<h3><a href="events/">Picks</a></h3>
+					{exp:ajw_feedparser url='http://api.happenstand.com/v1/events/picks?api_key=6cb3d6c6ad54b77d7f43743f9d72b1212017e568175a7b10301b7ba1b5f1bcb8&loc=1&length=3&format=xml'
+						cache_refresh="0"
+						itempath="/response/events/event"}
+	
+						<div class="event">
+							{if image@id != ""}
+								<a href="{site_url}events/event_detail_js/{@id}/"><img src="{image@dir}{image@id}_t.{image@ext}" alt=""></a>
+							{if:else}
+								<img src="/images/ap-assets/BlankImage75x75.png" alt=""/>
+							{/if}
+							{if event_people != ""}
+								<h5 class="eventPeople">{people}</h5>
+							{/if}
+							<h4><a href="{site_url}events/event_detail_js/{@id}/">{name}</a></h4>
+							<h5>{places}</h5>
+							<h5>{date_display}</h5>  
+						</div>
+					{/exp:ajw_feedparser}
+					<h4><a href="{site_url}events/events_more/">See More</a></h4>
+				</div> 
+
+				<div class="panelEvents">
+					<h3><a href="events/">Opening</a></h3>
+					{exp:ajw_feedparser 
+						url='http://api.happenstand.com/v1/events/start?api_key=6cb3d6c6ad54b77d7f43743f9d72b1212017e568175a7b10301b7ba1b5f1bcb8&loc=1&days=14&length=3&format=xml' 
+						cache_refresh="0"
+						itempath="/response/events/event"}
+	
+						<div class="event">
+							{if image@id != ""}
+								<a href="{site_url}events/event_detail_js/{@id}/"><img src="{image@dir}{image@id}_t.{image@ext}" alt=""></a>
+							{if:else}
+								<img src="/images/ap-assets/BlankImage75x75.png" alt=""/>
+							{/if}
+							{if event_people != ""}
+								<h5 class="eventPeople">{people}</h5>
+							{/if}
+							<h4><a href="{site_url}events/event_detail_js/{@id}/">{name}</a></h4>
+							<h5>{places}</h5>
+							<h5>{date_display}</h5>  
+						</div>
+					{/exp:ajw_feedparser}
+					<h4><a href="{site_url}events_more/">See More</a></h4>
+				</div> 
+	
+				<div class="panelEvents">
+					<h3><a href="events/">Closing</a></h3>
+					{exp:ajw_feedparser 
+						url="http://api.happenstand.com/v1/events/end?api_key=6cb3d6c6ad54b77d7f43743f9d72b1212017e568175a7b10301b7ba1b5f1bcb8&loc=1&days=14&length=3&format=xml" 
+						cache_refresh="0"
+						itempath="/response/events/event"}
+	
+						<div class="event">
+							{if image@id != ""}
+								<a href="{site_url}events/event_detail_js/{@id}/"><img src="{image@dir}{image@id}_t.{image@ext}" alt=""></a>
+							{if:else}
+								<img src="/images/ap-assets/BlankImage75x75.png" alt=""/>
+							{/if}
+							{if event_people != ""}
+								<h5 class="eventPeople">{people}</h5>
+							{/if}
+							<h4><a href="{site_url}events/event_detail_js/{@id}/">{name}</a></h4>
+							<h5>{places}</h5>
+							<h5>{date_display}</h5>  
+						</div>
+					{/exp:ajw_feedparser}
+					<form name="formClosing" action="{site_url}events/events_more/" method="post" id="formClosing">
+						<input type="hidden" name="selected" value="Closing">
+						<h4><a id="moreClosing" href="javascript: submitform()">See More</a></h4>
+					</form> 
+				</div> 
+
+
+			</div>
+			<!-- #colTwo -->
+
+		</div>	
+		<!-- #content -->
+		{embed="artpractical/sidebar"}
+
+	</div>
+	<!-- #main -->
+	{embed="artpractical/footer"}
+
+</div>
+<!-- #wrapper -->
+</body>
+</html>

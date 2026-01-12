@@ -1,0 +1,52 @@
+{preload_replace:my_channel="staticPages"}
+{preload_replace:my_template_group="artpractical"}
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset={charset}">
+{exp:nsm_better_meta:template 
+    title="Partners"
+}
+<link rel='stylesheet' type='text/css' media='all' href='{site_url}screen/'>
+{embed="artpractical/scripts"}
+</head>
+
+<body id="bodyPartners">
+<div id="wrapper">
+	<div id="header">
+		{embed="artpractical/navigation"}
+	</div>
+	{embed="artpractical/precontent"}
+	<div id="main">
+		<div id="content">
+			<div class="wrapH2">
+				<h2>Partners</h2>
+				<!-- AddThis Button BEGIN -->
+				<div class="addthis_toolbox addthis_default_style">
+					<a href="http://www.addthis.com/bookmark.php?v=250&amp;username=xa-4bd0b41629c3747a" class="addthis_button_compact">Share</a>
+				</div>
+				<script type="text/javascript" src="http://s7.addthis.com/js/250/addthis_widget.js#username=xa-4bd0b41629c3747a"></script>
+				<!-- AddThis Button END -->		
+			</div>	
+			{exp:channel:entries channel="{my_channel}" orderby="date" sort="desc" url_title="partners_page_content" limit="1" disable="categories|category_fields|member_data"}
+			<div id="colOne">	
+				{pageColOne}
+			</div>
+			<!-- #colOne -->
+			<div id="colTwo">
+				{pageColTwo}
+			</div>
+			<!-- #colTwo -->			
+			{/exp:channel:entries}			
+		</div>
+		<!-- #content -->
+		{embed="artpractical/sidebar"}
+	</div>
+	<!-- #main -->
+	{embed="artpractical/footer"}
+
+</div>
+<!-- #wrapper -->
+</body>
+</html>

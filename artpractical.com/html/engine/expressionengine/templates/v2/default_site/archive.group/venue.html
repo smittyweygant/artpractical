@@ -1,0 +1,104 @@
+{exp:channel:entries channel="venues" show_future_entries="yes" limit="1" disable="member_data|pagination"}
+
+{embed="embeds/.global_head" url_title="{url_title}"}
+
+		<div id="main">
+			<div class="tabs-holder">
+				<div class="column inactive">
+					<strong class="title">Search</strong>
+					<ul class="tabset">
+						<li><a href="{site_url}archive/search">AP Archive</a></li>
+					</ul>
+				</div>
+				<div class="column">
+					<strong class="title">Browse</strong>
+					<ul class="tabset">
+						<li><a class="active" href="{path="archive/venues/"}">Venues</a></li>
+						<li><a href="{path="archive/contributors/"}">Contributors</a></li>
+						<li><a href="{path="events/"}">Events</a></li>	
+					</ul>
+				</div>
+			</div>
+			<div class="tab-content">
+				<div id="tab2">
+					<h1>{title}</h1>
+					<div class="contact-box">
+						<div class="column">
+							<address>
+								{cf_venues_address}<br />
+								{if cf_venues_address_2}{cf_venues_address_2}<br />{/if}
+								{cf_venues_city}, {cf_venues_state} {cf_venues_zip}
+							</address>
+						</div>
+						<div class="column">
+							<ul>
+								{if cf_venues_website}<li>{cf_venues_website}</li>{/if}
+								{if cf_venues_phone}<li>{cf_venues_phone}</li>{/if}
+							</ul>
+						</div>
+					</div>
+
+					<h2>Reviews</h2>
+					<div class="carousel2" data-number-items="24" data-tablet-number-items="18" data-mobile-number-items="3">
+						<div class="mask">
+							<div class="slideset">
+								<div class="slide">
+									<ul>
+
+{!-- Optimized query for obtaining Reviews based on selected Venue. Query joins Venue-Event-Review related tables --}
+			
+			{exp:query sql="			
+			SELECT 
+			r.entry_id, r.url_title AS review_url_title, r.title AS review_title, 
+			DATE(FROM_UNIXTIME(r.entry_date)) AS review_date, v.title AS venue
+			FROM exp_channel_titles r JOIN exp_relationships rels ON r.entry_id = rels.parent_id
+			JOIN exp_channel_titles e ON rels.child_id = e.entry_id
+			JOIN exp_relationships evrels ON e.entry_id = evrels.parent_id
+			JOIN exp_channel_titles v ON evrels.child_id = v.entry_id
+			WHERE r.channel_id = 2
+			AND r.status = 'open'
+			AND e.channel_id = 17        
+			AND v.channel_id = 9
+			AND v.entry_id = '{entry_id}'
+			
+			UNION
+			
+			SELECT 
+			r.entry_id, r.url_title AS review_url_title, r.title AS review_title, 
+			DATE(FROM_UNIXTIME(r.entry_date)) AS review_date, v.title AS venue
+			FROM exp_channel_titles r JOIN exp_relationships rv ON r.entry_id = rv.parent_id
+			JOIN exp_channel_titles v ON rv.child_id = v.entry_id
+			WHERE r.channel_id = 2
+			AND r.status = 'open'
+			AND v.channel_id = 9
+			AND v.entry_id = '{entry_id}'
+			AND rv.field_id = 56
+			
+			ORDER BY review_date DESC
+			"}
+
+									<li>
+											<h3><a href="{site_url}review/{review_url_title}">{review_title}</a></h3>
+											{embed="embeds/.venue_reviews" url_title="{review_url_title}"}
+											<em class="date">{review_date format="%F %j, %Y"}</em>
+										</li>
+			{/exp:query}
+
+									</ul>
+								</div>
+							</div>
+						</div>
+						<ul class="pagination">
+							<li><a class="first" href="#">first</a></li>
+							<li><a class="prev" href="#">prev</a></li>
+							<li><a class="next" href="#">next</a></li>
+							<li><a class="last" href="#">last</a></li>
+						</ul>
+					</div>
+					{embed="embeds/.venue_events" entry_id="{entry_id}"}
+				</div>
+			</div>
+		</div>
+{embed="embeds/.global_foot"}
+
+{/exp:channel:entries}

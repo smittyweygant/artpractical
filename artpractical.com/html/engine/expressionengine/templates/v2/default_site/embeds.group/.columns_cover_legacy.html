@@ -1,0 +1,15 @@
+{exp:channel:entries channel="columns" show_future_entries="yes" limit="1" disable="member_data|pagination" entry_id="{embed:entry_id}"}
+
+			<div class="visual">
+
+			{cf_columns_images}
+				{if cover == "y"}
+					<img src="{image}" alt="">
+					{exp:eehive_hacksaw allow="<span><a><b><em><i><strong>"}
+					<span class="title">{caption}</span>
+					{/exp:eehive_hacksaw}
+				{/if}
+			{/cf_columns_images}
+			</div>
+
+{/exp:channel:entries}

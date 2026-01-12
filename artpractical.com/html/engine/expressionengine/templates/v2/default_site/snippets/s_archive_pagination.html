@@ -1,0 +1,29 @@
+		{paginate}
+			{if {total_pages} > 1}
+				{pagination_links}
+					<ul class="pagination">
+						{first_page}
+							<li><a href="{pagination_url}" class="first">first</a></li>
+						{/first_page}
+						{previous_page}
+							<li><a href="{pagination_url}" class="prev">prev</a></li>
+						{/previous_page}
+						{page}
+							<li>
+							{if current_page}
+								<strong>{pagination_page_number}</strong>
+							{if:else}
+								<a href="{pagination_url}">{pagination_page_number}</a>
+							{/if}
+							</li>
+						{/page}
+						{next_page}
+							<li><a href="{pagination_url}" class="next">next</a></li>
+						{/next_page}
+						{last_page}
+							<li><a href="{pagination_url}" class="last">last</a></li>
+						{/last_page}
+					</ul>
+				{/pagination_links}
+			{/if}
+		{/paginate}

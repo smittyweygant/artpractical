@@ -1,0 +1,19 @@
+		<div class="intro">
+{exp:channel:entries 
+	channel="columns" 
+	url_title="{embed:url_title}" 
+	limit="1" 
+	disable="member_data|pagination" 
+	dynamic="no"
+	show_future_entries="yes"}
+			<img src="{cf_columns_images}{if row_count == "1" AND cover == "y"}{image:1024_427}{/if}{/cf_columns_images}" alt="image description" />
+			<header class="slide-heading">
+				<strong class="title title-column">{categories show_group="4"}{category_name}{/categories}</strong>
+				<h1>
+					<a href="{title_permalink="column"}">{title}</a>
+				</h1>
+				<em class="author">by {cf_columns_authors backspace="2"}{cf_columns_authors:title}, {/cf_columns_authors}</em>
+			</header>
+
+{/exp:channel:entries}
+		</div>

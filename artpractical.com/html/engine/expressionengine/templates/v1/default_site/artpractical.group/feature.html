@@ -1,0 +1,142 @@
+{preload_replace:my_channel="features"}
+{preload_replace:my_template_group="artpractical"}
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset={charset}">
+{exp:channel:entries channel="{my_channel}" disable="categories|category_fields|member_data" show_future_entries="yes"}
+	{exp:nsm_better_meta:template 
+		url_title="{segment_2}"
+		title_suffix="by {featureAuthor}"
+	}
+{meta_og_image_snippet}
+{/exp:channel:entries}
+<link rel='stylesheet' type='text/css' media='screen' href='{site_url}screen/'>
+{embed="artpractical/scripts"}
+</head>
+
+<body id="bodyFeature">
+{embed="artpractical/body_scripts"}
+<div id="wrapper">
+	<div id="header">
+		{embed="artpractical/navigation"}
+	</div>
+	{embed="artpractical/precontent"}
+	<div id="main">
+		<div id="content">
+			{exp:channel:entries channel="{my_channel}" orderby="date" sort="desc" limit="1" disable="categories|category_fields|member_data" show_future_entries="yes"}
+
+				{parents limit="1" }
+					<div class="contentHeader">
+					<div class="H2">
+						<a href="{parents:title_permalink='issue'}"><h2><span>{parents:issueNumber} /</span> {parents:title}</h2></a>
+					</div>
+					<!-- #H2 -->
+					<div class="socialUtils">
+						<script type="text/javascript" src="http://s7.addthis.com/js/250/addthis_widget.js#username=xa-4bd0b41629c3747a"></script>
+						<!-- AddThis Button END -->
+						<div class="socialItem">
+							<a id="butPrint">Print</a>
+						</div>
+						<div class="socialItem" style="top:1px;">
+							<div class="addthis_toolbox addthis_default_style">
+								<a href="http://www.addthis.com/bookmark.php?v=250&amp;username=xa-4bd0b41629c3747a" class="addthis_button_compact">Share</a>
+							</div>
+						</div>
+						<div class="socialItem">
+							<iframe src="http://www.facebook.com/plugins/like.php?href={site_url}{segment_1}/{segment_2}&send=false&layout=button_count&show_faces=false&width=115&action=recommend&colorscheme=light&height=20" frameBorder="0" scrolling="no" allowTransparency="true" style="border:none; overflow:hidden; width:115px; height:20px;"></iframe>
+						</div>
+					</div>
+					<!-- #socialUtils -->
+
+					</div>
+					<!-- #contentHeader-->
+				{/parents}
+				<div id="article" class="clearfix">
+
+					<div id="colOne">
+						<div id="articleImageTitle">
+							<img src="{featureImageOne}" alt="">
+							<h3><a href="{parents limit="1" }{title_permalink='issue'}{/parents}">{title}</a></h3>
+
+							<div id="authorList"><h4 class="reviewAuthor">by
+
+							{featureAuthorBio}
+								<a href="{featureAuthorBio:title_permalink='contributor'}">{featureAuthorBio:title}</a>
+								
+								{if featureAuthorBio:no_results}
+								{/if}
+							{/featureAuthorBio}
+							
+							</h4></div>
+							<pre id="original"></pre>
+							<pre id="trimmed"></pre>
+<script>
+
+  $("#original").html("Original String: '" + str + "'");
+  $("#trimmed").html("$.trim()'ed: '" + $.trim(str) + "'");
+</script>
+
+							
+
+						</div>
+
+						{featureColOne}
+					</div>
+					<div id="colTwo">
+				
+					
+						{featureColTwo}
+							
+					</div>
+				</div>
+				<!-- #article -->
+				<div class="socialUtils">
+					<ul class="utilities">
+						<li class="utility-fb-recommend">
+						<iframe src="http://www.facebook.com/plugins/like.php?href={site_url}{segment_1}/{url_title}&send=false&layout=button_count&show_faces=false&width=200&action=recommend&colorscheme=light&height=40" frameBorder="0" scrolling="no" allowTransparency="true" style="border:none; overflow:hidden; width:150px; height:40px;"></iframe>
+						</li>
+					</ul>
+
+				</div>
+				<!-- #socialUtils -->
+
+				<div id="commentsBox">
+				{if allow_comments}
+
+<div id="disqus_thread"></div>
+    <script type="text/javascript">
+        /* * * CONFIGURATION VARIABLES: EDIT BEFORE PASTING INTO YOUR WEBPAGE * * */
+        var disqus_shortname = 'artpractical'; // required: replace example with your forum shortname
+
+        /* * * DON'T EDIT BELOW THIS LINE * * */
+        (function() {
+            var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+            dsq.src = 'http://' + disqus_shortname + '.disqus.com/embed.js';
+            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+        })();
+    </script>
+    <noscript>Please enable JavaScript to view the <a href="http://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+    <a href="http://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+    
+
+
+				{/if}
+				</div>
+				<!-- #commentsBox -->
+
+			{/exp:channel:entries}
+		</div>
+		<!-- #content -->
+
+		{embed="artpractical/sidebar"}
+
+	</div>
+	<!-- #main -->
+	{embed="artpractical/footer"}
+
+</div>
+<!-- #wrapper -->
+</body>
+</html>

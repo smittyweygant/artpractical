@@ -1,0 +1,73 @@
+{exp:channel:entries channel="people" show_future_entries="yes" limit="1" disable="member_data|pagination"}
+
+{embed="embeds/.global_head" url_title="{url_title}"}
+
+		<div id="main">
+			<div class="tabs-holder">
+				<div class="column inactive">
+					<strong class="title">Search</strong>
+					<ul class="tabset">
+						<li><a href="{site_url}archive/search">AP Archive</a></li>
+					</ul>
+				</div>
+				<div class="column">
+					<strong class="title">Browse</strong>
+					<ul class="tabset">
+						<li><a href="{path="archive/venues/"}">Venues</a></li>
+						<li><a class="active" href="{path="archive/contributors/"}">Contributors</a></li>
+						<li><a href="{path="events/"}">Events</a></li>
+					</ul>
+				</div>
+			</div>
+			<div class="tab-content">
+				<div class="content-holder">
+					<article id="content">
+						<h1>{title}</h1>
+						{cf_people_bio}
+					</article>
+					<aside id="sidebar">
+
+			{parents field="cf_features_authors"}
+				{if parents:count == "1"}
+						<h2>Features</h2>
+						<ul>
+				{/if}
+							<li><a href="{path="feature"}/{parents:url_title}">{parents:title} </a></li>
+				{if parents:count == parents:total_results}
+						</ul>
+				{/if}
+			{/parents}
+
+
+			{parents field="cf_reviews_authors"}
+				{if parents:count == "1"}
+						<h2>Reviews</h2>
+						<ul>
+				{/if}
+							<li><a href="{path="review"}/{parents:url_title}">{parents:title} </a></li>
+				{if parents:count == parents:total_results}
+						</ul>
+				{/if}
+			{/parents}
+			
+			
+			{parents field="cf_columns_authors"}
+				{if parents:count == "1"}
+						<h2>Columns</h2>
+						<ul>
+				{/if}
+							<li><a href="{path="column"}/{parents:url_title}">{parents:title} </a></li>
+				{if parents:count == parents:total_results}
+						</ul>
+				{/if}
+			{/parents}
+
+
+					</aside>
+				</div>
+			</div>
+		</div>
+
+{embed="embeds/.global_foot"}
+
+{/exp:channel:entries}

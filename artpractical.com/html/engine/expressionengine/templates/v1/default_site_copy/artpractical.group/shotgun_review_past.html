@@ -1,0 +1,79 @@
+{preload_replace:my_channel="srArchive"}
+{preload_replace:my_template_group="artpractical"}
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset={charset}">
+{exp:channel:entries channel="{my_channel}" disable="categories|category_fields|member_data"}
+	{exp:nsm_better_meta:template 
+		url_title="{segment_2}"
+	}
+{/exp:channel:entries}
+{meta_og_image_snippet}
+<link rel='stylesheet' type='text/css' media='screen' href='{site_url}screen/'>
+{embed="artpractical/scripts"}
+</head>
+
+<body id="bodyAbout">
+{embed="artpractical/body_scripts"}
+<div id="wrapper">
+	<div id="header">
+		{embed="artpractical/navigation"}
+	</div>
+	{embed="artpractical/precontent"}
+	<div id="main">
+		<div id="content">	
+				<div class="contentHeader">
+				<div class="H2">
+				<a href="{site_url}shotgun_review_archive"><h2>Shotgun Review Archive</h2></a>
+				</div>
+				<!-- #H2 -->
+				<div class="socialUtils">
+					<script type="text/javascript" src="http://s7.addthis.com/js/250/addthis_widget.js#username=xa-4bd0b41629c3747a"></script>
+					<!-- AddThis Button END -->
+					<div class="socialItem">
+						<a id="butPrint">Print</a>
+					</div>
+					<div class="socialItem" style="top:1px;">
+						<div class="addthis_toolbox addthis_default_style">
+							<a href="http://www.addthis.com/bookmark.php?v=250&amp;username=xa-4bd0b41629c3747a" class="addthis_button_compact">Share</a>
+						</div>
+					</div>
+					<div class="socialItem">
+						<iframe src="http://www.facebook.com/plugins/like.php?href={site_url}{segment_1}/{segment_2}&send=false&layout=button_count&show_faces=false&width=75&action=like&colorscheme=light&height=20" frameBorder="0" scrolling="no" allowTransparency="true" style="border:none; overflow:hidden; width:75px; height:20px;"></iframe>
+					</div>
+				</div>
+				<!-- #socialUtils -->
+					</div>
+				<!-- #contentHeader-->
+			{exp:channel:entries limit="1" channel="{my_channel}" disable="categories|category_fields|member_data"}		
+				<div class="clearfix">
+					<h3>{title}</h3>
+					<div id="articleImageTitle">					
+						<h4 class="reviewAuthor">by {srArchiveAuthor}</h4>		
+					</div>					
+					{srArchiveBody}
+				</div>
+				<!-- #article -->
+				<div class="socialUtils">
+					<ul class="utilities">
+						<li class="utility-fb-recommend">
+						<iframe src="http://www.facebook.com/plugins/like.php?href={site_url}{segment_1}/{url_title}/&send=false&layout=button_count&show_faces=false&width=200&action=recommend&colorscheme=light&height=40" frameBorder="0" scrolling="no" allowTransparency="true" style="border:none; overflow:hidden; width:150px; height:40px;"></iframe>
+						</li>
+					</ul>
+
+				</div>
+				<!-- #socialUtils -->
+			{/exp:channel:entries}		
+		</div>
+		<!-- #content -->	
+		{embed="artpractical/sidebar"}
+	</div>
+	<!-- #main -->
+	{embed="artpractical/footer"}
+
+</div>
+<!-- #wrapper -->
+</body>
+</html>

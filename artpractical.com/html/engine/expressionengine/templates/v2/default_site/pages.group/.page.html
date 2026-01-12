@@ -1,0 +1,90 @@
+{exp:channel:entries channel="pages" limit="1" disable="member_data|pagination"}
+
+	{embed="embeds/.global_head" url_title="{url_title}" page_class="page-about"}
+
+
+		<div id="main">
+			<div class="intro" id="top">
+				<img src="{cf_pages_cover:1024_427}" alt="" />
+			</div>
+			<article class="article single-post">
+				<aside class="aside">
+					<h3>On This Page</h3>
+					<ul class="menu">
+					{cf_pages_sections}
+						<li><a href="#{id}">{title}</a></li>
+					{/cf_pages_sections}
+					</ul>
+				</aside>
+
+			{cf_pages_sections}
+				<section id="{id}">
+					<h1>{title}</h1>
+					{content}
+					{if segment_1 == "about" AND id == "vrsubscribe"}
+
+
+<!-- Begin VR Signup Form --> <form class="vr-signup-form" id="vr-signup-form-23089744183678" class="icpsignup"> <div class="vr-field"> <span class="vr-required">*</span><label>Email Address</label> <input type="email" name="email_address" required> </div> <div class="vr-submit"> <div class="vr-notice"></div> <input type="submit" value="Sign Up"> </div> </form> <link media="all" rel="stylesheet" type="text/css" href="https://vr2.verticalresponse.com/signup_forms/signup_forms.embedded-2.css"> <script type="text/javascript" src="https://vr2.verticalresponse.com/signup_forms/signup_forms.embedded-2.js"></script> <script type="text/javascript">if (typeof VR !== "undefined" && typeof VR.SignupForm !== "undefined") { new VR.SignupForm({ id: "23089744183678", element: "vr-signup-form-23089744183678", endpoint: "https://vr2.verticalresponse.com/se/"}); }</script> <!-- End VR Signup Form -->
+
+
+					{/if}
+
+					{if segment_1 == "about" AND id == "subscribe"}
+
+
+<!--Begin CTCT Sign-Up Form-->
+<!-- EFD 1.0.0 [Fri Oct 28 14:40:56 EDT 2016] -->
+<link rel='stylesheet' type='text/css' href='https://static.ctctcdn.com/h/contacts-embedded-signup-assets/1.0.2/css/signup-form.css'>
+<div class="ctct-embed-signup" style="font: 1rem/1.5 Helvetica Neue, Arial, sans-serif; font-size-adjust: none; font-stretch: normal; -webkit-font-smoothing: antialiased;">
+   <div style="border-radius: 5px; color: rgb(91, 91, 91);">
+       <span id="success_message" style="display: none;">
+           <div style="text-align: center;">Thanks for signing up!</div>
+       </span>
+       <form name="embedded_signup" class="ctct-custom-form Form" action="https://visitor2.constantcontact.com/api/signup" method="POST" data-id="embedded_signup:form">
+           <h2 style="margin: 0px;">Sign up to join the Art Practical community!</h2>
+           <!-- The following code must be included to ensure your sign-up form works properly. -->
+           <input name="ca" type="hidden" value="4eaebd26-9180-46f3-aaef-fc0c8055e209" data-id="ca:input">
+           <input name="list" type="hidden" value="2111392802" data-id="list:input">
+           <input name="source" type="hidden" value="EFD" data-id="source:input">
+           <input name="required" type="hidden" value="list,email" data-id="required:input">
+           <input name="url" type="hidden" value="" data-id="url:input">
+           <p data-id="Email Address:p" ><label class="ctct-form-required" data-id="Email Address:label" data-name="email">Email Address</label> <input name="email" type="text" maxlength="80" value="" data-id="Email Address:input"></p>
+           <p data-id="First Name:p" ><label data-id="First Name:label" data-name="first_name">First Name</label> <input name="first_name" type="text" maxlength="50" value="" data-id="First Name:input"></p>
+           <p data-id="Last Name:p" ><label data-id="Last Name:label" data-name="last_name">Last Name</label> <input name="last_name" type="text" maxlength="50" value="" data-id="Last Name:input"></p>
+           <button class="Button ctct-button Button--block Button-secondary" type="submit" data-enabled="enabled">Sign Up</button>
+       	<div><p class="ctct-form-footer">By submitting this form, you are granting: Art Practical , 1111 8th Street, San Francisco, California, 94107, United States, http://www.artpractical.com permission to email you. You may unsubscribe via the link found at the bottom of every email.  (See our <a href="http://www.constantcontact.com/legal/privacy-statement" target="_blank">Email Privacy Policy</a> for details.) Emails are serviced by Constant Contact.</p></div>
+       </form>
+   </div>
+</div>
+<script type='text/javascript'>
+   var localizedErrMap = {};
+   localizedErrMap['required'] = 		'This field is required.';
+   localizedErrMap['ca'] = 			'An unexpected error occurred while attempting to send email.';
+   localizedErrMap['email'] = 			'Please enter your email address in name@email.com format.';
+   localizedErrMap['birthday'] = 		'Please enter birthday in MM/DD format.';
+   localizedErrMap['anniversary'] = 	'Please enter anniversary in MM/DD/YYYY format.';
+   localizedErrMap['custom_date'] = 	'Please enter this date in MM/DD/YYYY format.';
+   localizedErrMap['list'] = 			'Please select at least one email list.';
+   localizedErrMap['generic'] = 		'This field is invalid.';
+   localizedErrMap['shared'] = 		'Sorry, we could not complete your sign-up. Please contact us to resolve this.';
+   localizedErrMap['state_mismatch'] = 'Mismatched State/Province and Country.';
+	localizedErrMap['state_province'] = 'Select a state/province';
+   localizedErrMap['selectcountry'] = 	'Select a country';
+   var postURL = 'https://visitor2.constantcontact.com/api/signup';
+</script>
+<script type='text/javascript' src='https://static.ctctcdn.com/h/contacts-embedded-signup-assets/1.0.2/js/signup-form.js'></script>
+<!--End CTCT Sign-Up Form-->
+
+
+					{/if}
+					<a href="#top" class="back">Back to top</a>
+				</section>
+			{/cf_pages_sections}
+
+			</article>
+		</div>
+
+
+	{embed="embeds/.global_foot"}
+
+{/exp:channel:entries}

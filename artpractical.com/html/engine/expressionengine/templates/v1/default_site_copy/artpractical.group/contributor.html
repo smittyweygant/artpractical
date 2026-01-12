@@ -1,0 +1,130 @@
+{preload_replace:my_channel="authors"}
+{preload_replace:my_template_group="artpractical"}
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset={charset}">
+{exp:nsm_better_meta:template 
+    url_title="{segment_2}"
+}
+<link rel='stylesheet' type='text/css' media='all' href='{site_url}screen/'>
+{embed="artpractical/scripts"}
+
+<script type="text/javascript">
+function shownonempty(ListID, BlockID){
+var ul = document.getElementById(ListID);
+var i=0, c=0;
+while (ul.getElementsByTagName('li') [i++]) c++;
+if (c > 0) {
+var divtodisplay = document.getElementById(BlockID);
+divtodisplay.style.display="block";
+}
+
+}
+</script>
+
+</head>
+
+<body id="bodyContributor">
+
+<div id="wrapper">
+	<div id="header">
+		{embed="artpractical/navigation"}
+	</div>
+	{embed="artpractical/precontent"}
+	<div id="main">
+		<div id="content">
+			<div class="wrapH2">
+				<a href="/contributors"><h2>Contributors</h2></a>
+				<!-- AddThis Button BEGIN -->
+				<div class="addthis_toolbox addthis_default_style">
+					<a href="http://www.addthis.com/bookmark.php?v=250&amp;username=xa-4bd0b41629c3747a" class="addthis_button_compact">Share</a>
+				</div>
+				<script type="text/javascript" src="http://s7.addthis.com/js/250/addthis_widget.js#username=xa-4bd0b41629c3747a"></script>
+				<!-- AddThis Button END -->		
+			</div>	
+			<div id="colOne">
+					{exp:channel:entries channel="{my_channel}" orderby="title" sort="asc" disable="categories|category_fields|member_data"}
+						<h3>{title}</h3>
+						<h4>Bio</h4>
+						{authorBio}		
+					{/exp:channel:entries}
+			</div>
+			<!-- #colOne -->		
+			<div id="colTwo">		
+				<ul id="ulWriters">
+					{exp:channel:entries channel="{my_channel}" orderby="title" sort="asc" disable="categories|category_fields|member_data"}
+						<li id="{url_title}">
+							<h3></h3>
+							<br>
+							<div id="FeaturesBlock" style="display:none">
+								<h4>Features</h4>
+								<ul id="FeaturesList">
+									{reverse_related_entries orderby="title"}
+										{if channel == "Features"}
+											<li>	
+												<a href="{site_url}feature/{url_title}">{title}</a>
+											</li>
+										{/if}
+									{/reverse_related_entries}
+								</ul>
+							</div>
+							<div id="ProfilesBlock" style="display:none">
+							<h4>Profiles</h4>
+								<ul id="ProfilesList">
+									{reverse_related_entries orderby="title"}
+										{if channel == "Profiles"}
+											<li>	
+												<a href="{site_url}profile/{url_title}">{title}</a>
+											</li>
+										{/if}
+									{/reverse_related_entries}
+								</ul>
+							</div>
+							<div id="ReviewsBlock" style="display:none">
+							<h4>Reviews</h4>
+								<ul id="ReviewsList">
+									{reverse_related_entries orderby="title"}
+										{if channel == "Reviews"}
+											<li>	
+												<a href="{site_url}review/{url_title}">{title}</a>
+											</li>
+										{/if}
+									{/reverse_related_entries}
+								</ul>
+							</div>
+							<div id="ShotgunsBlock" style="display:none">
+							<h4>Shotgun Reviews</h4>
+								<ul id="ShotgunsList">
+									{reverse_related_entries orderby="title"}
+										{if channel == "Shotgun Reviews"}
+											<li>	
+												<a href="{site_url}shotgun_review/{url_title}">{title}</a>
+											</li>
+										{/if}
+									{/reverse_related_entries}
+								</ul>
+							</div>
+						</li>
+					{/exp:channel:entries}
+					</ul>
+					<script type="text/javascript">
+						shownonempty('FeaturesList', 'FeaturesBlock');
+						shownonempty('ProfilesList', 'ProfilesBlock');
+						shownonempty('ReviewsList', 'ReviewsBlock');
+						shownonempty('ShotgunsList', 'ShotgunsBlock');
+					</script>
+						
+			</div>
+			<!-- #colTwo -->		
+		</div>
+		<!-- #content -->	
+		{embed="artpractical/sidebar"}
+	</div>
+	<!-- #main -->
+	{embed="artpractical/footer"}
+</div>
+<!-- #wrapper -->
+</body>
+</html>

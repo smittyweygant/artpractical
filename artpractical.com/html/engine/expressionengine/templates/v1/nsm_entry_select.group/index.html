@@ -1,0 +1,70 @@
+{preload_replace:this_page_entry_id="7"}
+
+{exp:channel:entries
+	entry_id="{this_page_entry_id}"
+}
+
+<h1>{title}</h1>
+
+<ul>
+	<li>
+		&#123;entry_select&#125;: {entry_select}
+	</li>
+	<li>
+		&#123;entry_select raw_output="true"&#125;: {entry_select raw_output="true"}
+	</li>
+	<li>
+		&#123;entry_select glue=",SPACE"&#125;: {entry_select glue=",SPACE"}
+	</li>
+	<li>
+		&#123;entry_select glue=",NEWLINE"&#125;: {entry_select glue=",NEWLINE"}
+	</li>
+	<li>
+		&#123;entry_select glue=",TAB"&#125;: {entry_select glue=",TAB"}
+	</li>
+	<li>
+		&#123;entry_select glue=",SPACE" return_value="title"&#125;: {entry_select glue=",SPACE" return_value="title"}
+	</li>
+	<li>
+		&#123;entry_select glue=",SPACE" return_value="page_url"&#125;: {entry_select glue=",SPACE" return_value="page_url"}
+	</li>
+	<li>
+		&#123;entry_select&#125; &#123;es:title&#125;;&#123;/entry_select&#125;: {entry_select} {nsm_es:title};{/entry_select}
+	</li>
+	<li>
+		&#123;entry_select backspace="2"&#125;&#123;nsm_es:title&#125;; &#123;/entry_select&#125;: {entry_select backspace="2"}{nsm_es:title}; {/entry_select}
+	</li>
+	<li>
+		&#123;entry_select tag_prefix="new_pfx:"&#125; &#123;new_pfx:title&#125;;&#123;/entry_select&#125;: {entry_select tag_prefix="new_pfx:"} {new_pfx:title};{/entry_select}
+	</li>
+	<li>
+		&#123;entry_select enable_custom_fields="yes" glue=",SPACE" return_value="test4" split_return_value="yes" split_return_value_glue="|"&#125;: {entry_select enable_custom_fields="yes" glue=",SPACE" return_value="test4" split_return_value="yes" split_return_value_glue="|"}
+	</li>
+	<li>
+		&#123;entry_select enable_custom_fields="yes"&#125; ... &#123;/entry_select&#125;
+		<ul>
+		{entry_select enable_custom_fields="yes"}
+			<li>
+				<dl>
+					<dt>&#123;nsm_es:entry_id&#125;</dt>
+					<dd>{nsm_es:entry_id}</dd>
+				
+					<dt>&#123;nsm_es:title&#125;</dt>
+					<dd>{nsm_es:title}</dd>
+					
+					<dt>Test data: &#123;nsm_es:test1&#125; &#123;nsm_es:test2&#125; &#123;nsm_es:test3&#125;</dt>
+					<dd>Test data: {nsm_es:test1} {nsm_es:test2} {nsm_es:test3}</dd>
+					
+					<dt>&#123;nsm_es:entry_date&#125;</dt>
+					<dd>{nsm_es:entry_date}</dd>
+					
+					<dt>&#123;nsm_es:page_url&#125;</dt>
+					<dd>{nsm_es:page_url}</dd>
+				</dl>
+			</li>
+		{/entry_select}
+		</ul>
+	</li>
+</ul>
+
+{/exp:channel:entries}

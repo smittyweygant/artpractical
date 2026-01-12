@@ -1,0 +1,39 @@
+{exp:channel:form 
+	channel="people" 
+	include_jquery="no" 
+	include_assets="no" 
+	id="add-person-form" 
+	json='yes'}
+
+	<div class="inline-form-content">
+
+		<input type="hidden" name="title" id="add-person-title" value="" />
+		<div class="row">
+			<h2 class="page-subheading">Add Person</h2>
+			<div class="label">First Name <span>*</span></div>
+			<input type="text" name="cf_people_name_first" id="cf_people_name_first" value="" class="required" />
+		</div>
+		<div class="row">				
+			<div class="label">Last Name <span>*</span></div>
+			<input type="text" name="cf_people_name_last" id="cf_people_name_last" value="" class="required" />
+		</div>
+		<div class="row">				
+			<div class="label">Bio</div>
+			<textarea name="cf_people_bio" id="cf_people_bio"></textarea>
+		</div>
+		<div class="row">				
+			<div class="label">Website</div>
+			<input type="text" name="cf_people_hyperlink" id="cf_people_hyperlink" value="" />
+		</div>
+		<div class="row">				
+			<div class="label">Categories</div>
+			{categories}
+				<div class="input-checkbox"><input type="checkbox" name="category[]" value="{category_id}" id="post-venue-form-category-{category_id}" /> <label for="post-venue-form-category-{category_id}">{category_name}</label></div>
+			{/categories}
+		</div>
+		<div class="row">				
+			<button type="submit" name="submit" class="inline-form-button">Post Person</button>
+			<a href="#" title="Cancel" class="cancel-form">Cancel</a>				
+		</div>
+	</div>
+{/exp:channel:form}	

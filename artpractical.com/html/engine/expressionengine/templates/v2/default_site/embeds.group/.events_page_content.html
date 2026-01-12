@@ -1,0 +1,138 @@
+			{exp:low_events:entries channel="events" limit="2" category="89" show_passed="no"}
+				{if count == 1}
+					<section class="large-posts-holder">
+						<header>
+							<h2>Sponsored Events</h2>			
+							<a class="btn-prev slider-arrow" href="#">Previous</a>								
+							<a class="btn-next slider-arrow" href="#">Next</a>
+						</header>
+		
+						<div class="posts">
+				{/if}
+							<article class="large-post">
+								<a href="{title_permalink='event'}" title="{title}">
+
+
+									{if cf_events_image_1}
+										<img src="{cf_events_image_1:500_240}" alt="{title}" width="500" height="240" class="visual" />
+									{if:else}
+										{cf_events_images}{if row_count == "1" AND cover == "y"}
+											<img src="{image:500_240}" alt="{title}" width="500" height="240" class="visual" />
+										{/if}{/cf_events_images}
+									{/if}
+									<div class="text">
+										{if "{categories show='43'}Y{/categories}" != ""}
+											<img src="{site_url}assets/images/ico01.png" class="ico" alt="Pick" width="22" height="22" />						
+										{/if}
+										<h4>{title}</h4>
+										<em class="venue">{cf_events_venues}{cf_events_venues:title}{/cf_events_venues}</em>
+										<em class="date">{cf_events_dates:start_date format="%n/%j/%Y"} - {cf_events_dates:end_date format="%n/%j/%Y"}</em>
+										<span class="type">{embed="embeds/.event_categories" categories="{categories backspace="1"}{category_id}|{/categories}"}</span>
+									</div>
+								</a>
+							</article>					
+				{if count == total_results}
+						</div>
+					</section>
+				{/if}
+			{/exp:low_events:entries}
+
+			<section class="events-search-form-holder">
+				
+				<header>
+					<h2>Events</h2>
+					<h3>Filter By</h3>
+				</header>
+				
+					{exp:low_search:form 
+						search_mode="any" 
+						form_id="events-search-form"
+						query="{segment_2}"}
+						<fieldset>
+							
+							<input type="hidden" name="result_page" id="events-search-form-result-page" value="events" />
+							
+							<div class="row">
+								<div class="column">
+									<div class="column-title">Type</div>
+									{exp:channel:categories channel='events' category_group='5' style='linear'}
+										<?php $checked = strpos("{low_search_category:type}"."|", "{category_id}"."|") === false ? '' : 'checked="checked"'; ?>
+										
+										<div class="input-checkbox"><input type="checkbox" name="category:type[]" value="{category_id}" <?php echo $checked; ?> id="category-{category_id}"><label for="category-{category_id}">{category_name}</label></div>
+										
+										{if count == 3}<div class="hidden-filters">{/if}
+										{if count == total_results && count > 3}</div>{/if}											
+										
+									{/exp:channel:categories}
+								</div>
+
+								<div class="column">
+									<div class="column-title">Location</div>
+									<div class="input-checkbox"><input type="checkbox" name="locations[]" value="san francisco" id="locations[San Francisco]" <?php echo strpos("{low_search_locations}"."|", "san francisco"."|") === false ? '' : 'checked="checked"'; ?>><label for="locations[San Francisco]">San Francisco</label></div>
+									<div class="input-checkbox"><input type="checkbox" name="locations[]" value="oakland" id="locations[Oakland]" <?php echo strpos("{low_search_locations}"."|", "oakland"."|") === false ? '' : 'checked="checked"'; ?>><label for="locations[Oakland]">Oakland</label></div>
+									<div class="input-checkbox"><input type="checkbox" name="locations[]" value="berkeley" id="locations[Berkeley]" <?php echo strpos("{low_search_locations}"."|", "berkeley"."|") === false ? '' : 'checked="checked"'; ?>><label for="locations[Berkeley]">Berkeley</label></div>
+									<div class="hidden-filters">
+										<div class="input-checkbox"><input type="checkbox" name="locations[]" value="san jose" id="locations[San Jose]" <?php echo strpos("{low_search_locations}"."|", "san jose"."|") === false ? '' : 'checked="checked"'; ?>><label for="locations[San Jose]">San Jose</label></div>
+										<div class="input-checkbox"><input type="checkbox" name="locations[]" value="richmond" id="locations[Richmond]" <?php echo strpos("{low_search_locations}"."|", "richmond"."|") === false ? '' : 'checked="checked"'; ?>><label for="locations[Richmond]">Richmond</label></div>
+										<div class="input-checkbox"><input type="checkbox" name="locations[]" value="other" id="locations[Other]" <?php echo strpos("{low_search_locations}"."|", "other"."|") === false ? '' : 'checked="checked"'; ?>><label for="locations[Other]">Other</label></div>
+									</div>
+								</div>
+
+								<div class="column">
+									<div class="column-title">Featured Events</div>
+									{exp:channel:categories channel='events' category_group='8' style='linear'}
+										<?php $checked = strpos("{low_search_category:featured}"."|", "{category_id}"."|") === false ? '' : 'checked="checked"'; ?>
+										<div class="input-checkbox"><input type="checkbox" name="category:featured[]" value="{category_id}" id="category-{category_id}" <?php echo $checked; ?> /><label for="category-{category_id}">{category_name}</label></div>
+										{if count == 3}<div class="hidden-filters">{/if}
+										{if count == total_results && count > 3}</div>{/if}
+									{/exp:channel:categories}
+								</div>
+								<div class="column">
+									<div class="column-title">Date</div>
+
+									<div class="select-holder">
+										<select name="events_range">
+											<option value="today" {if low_search_events_range == "today"}selected="selected"{/if}>Today</option>
+											<option value="oneday" {if low_search_events_range == "oneday"}selected="selected"{/if}>One day only</option>
+											<option value="openingsoon" {if low_search_events_range == "openingsoon"}selected="selected"{/if}>Opening soon</option>
+											<option value="closingsoon" {if low_search_events_range == "closingsoon"}selected="selected"{/if}>Closing soon</option>
+											<option value="onview" {if low_search_events_range == "onview" || low_search_events_range == ""}selected="selected"{/if}>On View</option>
+										</select>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<a href="#" title="More filters" id="more-filters"><span>+</span>more filters</a>
+							</div>
+						</fieldset>
+						
+					{/exp:low_search:form}
+			</section>
+			
+			<div class="sections-divider">OR</div>
+			
+			<section class="events-keywords-search-form-holder">
+				<header>
+					<h3>Search By Keywords</h3>
+				</header>
+				{exp:low_search:form 
+					search_mode="all"  
+					result_page="archive/search"
+					form_id="events-keywords-search-form"
+					required="keywords"}
+					
+					<fieldset>
+						<div class="row">
+							<input type="text" name="keywords" value="Keywords" />
+							<input type="hidden" name="collection" value="7"/>
+							<input type="hidden" name="orderby_sort" value="cf_events_dates:end|desc" />														
+							<input type="submit" value="Submit" />
+						</div>
+					</fieldset>
+				{/exp:low_search:form}
+			</section>
+			<section class="events-results-holder">
+				<div id="events-results-holder">
+					{embed="embeds/.events_search_results" segment="{segment_2}"}
+				</div>
+			</section>

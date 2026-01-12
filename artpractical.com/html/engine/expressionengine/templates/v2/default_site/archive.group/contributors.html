@@ -1,0 +1,53 @@
+
+	{embed="embeds/.global_head" url_title="{url_title}"}
+
+		<div id="main">
+			<div class="tabs-holder">
+				<div class="column inactive">
+					<strong class="title">Search</strong>
+					<ul class="tabset">
+						<li><a href="{site_url}archive/search">AP Archive</a></li>
+					</ul>
+				</div>
+				<div class="column">
+					<strong class="title">Browse</strong>
+					<ul class="tabset">
+						<li><a href="{path="archive/venues/"}">Venues</a></li>
+						<li><a class="active" href="{path="archive/contributors/"}">Contributors</a></li>
+						<li><a href="{path="events/"}">Events</a></li>
+					</ul>
+				</div>
+			</div>
+			<div class="tab-content">
+				<div>
+
+{exp:channel:entries 
+	channel="people" 
+	category="54"
+	orderby="title" 
+	sort="asc" 
+	limit="100" 
+	disable="member_data" 
+	paginate="bottom"}
+
+{if count == "1"}
+				<div class="columns-area" data-items="{total_results}">
+					<ul class="content-list">
+{/if}
+						<li><a href="{title_permalink="archive/contributor"}">{title}&nbsp;<span>&#187;</span></a></li>
+
+{if count == total_results}
+					</ul>
+				</div>
+{/if}
+
+{s_archive_pagination}
+
+{/exp:channel:entries}
+
+				</div>
+			</div>
+		</div>
+
+	{embed="embeds/.global_foot"}
+

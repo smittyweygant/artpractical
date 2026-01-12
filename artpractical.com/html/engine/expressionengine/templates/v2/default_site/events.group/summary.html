@@ -1,0 +1,31 @@
+{exp:email_from_template subject="Daily summary ({current_time format='%m/%d/%Y'})" mailtype="html"}
+	{exp:channel:entries channel="events" status="pending"}
+		{exp:ifelse parse="inward"} 
+			{if count == 1}<b>Events: ({total_results})</b>{/if}
+		{/exp:ifelse}	
+		<br/>{title}
+		{if no_results}
+			No pending events.
+		{/if}
+	{/exp:channel:entries}
+	<br>
+	{exp:channel:entries channel="people" status="pending"}
+		{exp:ifelse parse="inward"} 
+			{if count == 1}<br/><b>People: ({total_results})</b>{/if}	
+		{/exp:ifelse}	
+		<br/>{title}
+		{if no_results}
+			<br>No pending people.
+		{/if}
+	{/exp:channel:entries}
+	<br>
+	{exp:channel:entries channel="venues" status="pending"}
+		{exp:ifelse parse="inward"} 	
+			{if count == 1}<br/><b>Venues: ({total_results})</b>{/if}	
+		{/exp:ifelse}			
+		<br/>{title}
+		{if no_results}
+			<br>No pending venues.
+		{/if}
+	{/exp:channel:entries}
+{/exp:email_from_template}

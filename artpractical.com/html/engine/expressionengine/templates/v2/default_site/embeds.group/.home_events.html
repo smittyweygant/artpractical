@@ -1,0 +1,40 @@
+			<section class="carousel-holder carousel-holder-bottom">
+				<h2>Events</h2>
+				<div class="carousel">
+					<div class="mask">
+						<div class="slideset">
+{exp:low_events:entries channel="events" date="now;+3 weeks" orderby="low_events:end" limit="300"}
+
+							<div class="slide">
+								
+								{if cf_events_image_1}
+									<a href="{title_permalink='event'}" class="visual">
+										<img src="{cf_events_image_1:173_97}" alt="{title}" width="173" height="97" />
+									</a>
+								{if:else}
+									{cf_events_images}{if row_count == "1" AND cover == "y"}
+									<a href="{title_permalink="event"}" class="visual">
+										<img src="{image:173_97}" alt="{title}" width="173" height="97" />
+									</a>
+									{/if}{/cf_events_images}
+								{/if}	
+								
+								<div class="text">
+								{if "{categories show='43'}Y{/categories}" != ""}
+									<img src="{site_url}assets/images/ico01.png" class="ico" alt="Pick" width="18" height="18" />
+								{/if}
+
+									<h4><a href="{title_permalink="event"}">{title}</a></h4>
+
+									<span class="type">{cf_events_venues}{cf_events_venues:title}{/cf_events_venues}</span>
+									<em class="date">{cf_events_dates:start_date format="%n/%j/%Y"} - {cf_events_dates:end_date format="%n/%j/%Y"}</em>
+									<span class="type">{embed="embeds/.event_categories" categories="{categories backspace="1"}{category_id}|{/categories}"}</span>
+								</div>
+							</div>
+{/exp:low_events:entries}
+						</div>
+					</div>
+					<a class="btn-prev" href="#">Previous</a>
+					<a class="btn-next" href="#">Next</a>
+				</div>
+			</section>

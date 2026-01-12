@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:ee_addon="http://gotolow.com/addons#rss-xml">
+
+ <channel>
+  <title>Low Variables | Changelog</title>
+  <link>http://gotolow.com/addons/low-variables/changelog</link>
+  <atom:link href="http://gotolow.com/addons/low-variables/feed" rel="self" type="application/rss+xml" />
+  <description>Low Variables | Changelog</description>
+  
+  <item>
+   <title>Low Variables 3.3.1</title>
+   <ee_addon:version>3.3.1</ee_addon:version>
+   <link>http://gotolow.com/addons/low-variables</link>
+   <guid>http://gotolow.com/addons/low-variables/changelog#v3.3.1</guid>
+   <pubDate>1584952860</pubDate>
+   <description><![CDATA[<ul><li>Added allow_reorder default setting for Grid type</li>
+<li>Fixed a bug where Grid var could return a not allowed null value when saving which could cause a MySQL error</li>
+<li>Fixed a bug where LV could save empty values when session expires</li>
+<li>Fixed a bug where removing more than 5 vars in one go would not work</li></ul>]]></description>
+  </item>
+  
+  <item>
+   <title>Low Variables 3.3.0</title>
+   <ee_addon:version>3.3.0</ee_addon:version>
+   <link>http://gotolow.com/addons/low-variables</link>
+   <guid>http://gotolow.com/addons/low-variables/changelog#v3.3.0</guid>
+   <pubDate>1553069700</pubDate>
+   <description><![CDATA[<ul><li>For Textarea vars, existing snippets, segment vars and config vars will be parsed before the content hits the template</li>
+<li>For Textarea vars, further enhanced preparse-vars to use a prefix and unset when not present</li>
+<li>Added preparse_prefix parameter for Textarea vars</li></ul>]]></description>
+  </item>
+  
+  <item>
+   <title>Low Variables 3.2.0</title>
+   <ee_addon:version>3.2.0</ee_addon:version>
+   <link>http://gotolow.com/addons/low-variables</link>
+   <guid>http://gotolow.com/addons/low-variables/changelog#v3.2.0</guid>
+   <pubDate>1524555960</pubDate>
+   <description><![CDATA[<ul><li>Removed file syncing options; now done natively by EE</li>
+<li>Fixed a PHP 7.2 compatibility issue</li></ul>]]></description>
+  </item>
+  
+  <item>
+   <title>Low Variables 3.1.0</title>
+   <ee_addon:version>3.1.0</ee_addon:version>
+   <link>http://gotolow.com/addons/low-variables</link>
+   <guid>http://gotolow.com/addons/low-variables/changelog#v3.1.0</guid>
+   <pubDate>1512432000</pubDate>
+   <description><![CDATA[<ul><li>EE4 compatibility</li>
+<li>Fixed a bug where hidden vars could lose their value upon save</li>
+<li>Fixed a bug where syncing to file would not work</li>
+<li>Enabled drag-drop for mobile interfaces</li></ul>]]></description>
+  </item>
+  
+  <item>
+   <title>Low Variables 3.0.4</title>
+   <ee_addon:version>3.0.4</ee_addon:version>
+   <link>http://gotolow.com/addons/low-variables</link>
+   <guid>http://gotolow.com/addons/low-variables/changelog#v3.0.4</guid>
+   <pubDate>1471564800</pubDate>
+   <description><![CDATA[<ul><li>Fixed a bug with MSM compatibility</li>
+<li>Fixed some minor display issues with icons</li></ul>]]></description>
+  </item>
+  
+  <item>
+   <title>Low Variables 3.0.3</title>
+   <ee_addon:version>3.0.3</ee_addon:version>
+   <link>http://gotolow.com/addons/low-variables</link>
+   <guid>http://gotolow.com/addons/low-variables/changelog#v3.0.3</guid>
+   <pubDate>1463529600</pubDate>
+   <description><![CDATA[<ul><li>Fixed a bug where groups wouldn't show if no vars were present</li>
+<li>Fixed a bug where the reorder icon wouldn't appear in EE 3.3+</li>
+<li>Fixed a bug where a 3rd party field wouldn't show its error msg when saving</li>
+<li>Allowed for HTML in 3rd party validation error messages</li></ul>]]></description>
+  </item>
+  
+  <item>
+   <title>Low Variables 3.0.2</title>
+   <ee_addon:version>3.0.2</ee_addon:version>
+   <link>http://gotolow.com/addons/low-variables</link>
+   <guid>http://gotolow.com/addons/low-variables/changelog#v3.0.2</guid>
+   <pubDate>1457308800</pubDate>
+   <description><![CDATA[<ul><li>Fixed a bug when deleting a variable would not delete its native counterpart</li>
+<li>Fixed a bug where var ID was not set for post_save_settings method</li>
+<li>Fixed a bug that could occur when creating a var if MySQL was operating in Strict mode</li></ul>]]></description>
+  </item>
+  
+  <item>
+   <title>Low Variables 3.0.1</title>
+   <ee_addon:version>3.0.1</ee_addon:version>
+   <link>http://gotolow.com/addons/low-variables</link>
+   <guid>http://gotolow.com/addons/low-variables/changelog#v3.0.1</guid>
+   <pubDate>1456185600</pubDate>
+   <description><![CDATA[<ul><li>PHP7 compatibility</li>
+<li>Update native global_variables edit date if available</li>
+<li>Fixed a bug in the CP JavaScript</li></ul>]]></description>
+  </item>
+  
+  <item>
+   <title>Low Variables 3.0.0</title>
+   <ee_addon:version>3.0.0</ee_addon:version>
+   <link>http://gotolow.com/addons/low-variables</link>
+   <guid>http://gotolow.com/addons/low-variables/changelog#v3.0.0</guid>
+   <pubDate>1445472000</pubDate>
+   <description><![CDATA[<ul><li>Added EE3 compatible version</li>
+<li>Added Date variable type</li>
+<li>Removed Show All option</li>
+<li>Much refactor. Very changes. Wow.</li>
+<li>Removed multiple="" parameter from Parse tags (works automatically now)</li>
+<li>Devs: Improved fieldtype bridge to use consistent method names and content type</li></ul>]]></description>
+  </item>
+  
+  <item>
+   <title>Low Variables 2.6.1</title>
+   <ee_addon:version>2.6.1</ee_addon:version>
+   <link>http://gotolow.com/addons/low-variables</link>
+   <guid>http://gotolow.com/addons/low-variables/changelog#v2.6.1</guid>
+   <pubDate>1435708800</pubDate>
+   <description><![CDATA[<ul><li>Improved package folder structure to avoid naming conflicts with other add-ons</li>
+<li>Fixed a bug where a php error could occur when using %s in var name</li></ul>]]></description>
+  </item>
+  
+ </channel>
+ 
+</rss>
+
+

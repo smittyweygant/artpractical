@@ -1,0 +1,80 @@
+			<div class="carousel-holder col-carousel">
+				<header>
+					<a href="{site_url}archive/search/eyJyZXN1bHRfcGFnZSI6ImFyY2hpdmVcL3NlYXJjaCIsInNlYXJjaF9tb2RlIjoiYWxsIiwiY29sbGVjdGlvbiI6IjUifQ/" class="more">More Issues »</a>
+{exp:gwcode_categories group_id="1" style="linear" cat_id="{embed:category_id}"}
+					<h2>{cat_name} Issues</h2>
+{/exp:gwcode_categories}
+				</header>
+				<div class="carousel">
+					<div class="mask">
+						<div class="slideset tabset2">
+{exp:channel:entries channel="issues" entry_id="not {embed:entry_id}" dynamic="no" category="{embed:category_id}"}
+							<div class="slide">
+								<a href="{title_permalink="issue"}" rel="#tab{count}" class="visual{if count=="1"} active{/if}">
+									<img src="{cf_issues_cover:173_97}" alt="image description" width="173" height="97" />
+								</a>
+								<div class="text">
+									<h4><a href="{title_permalink="issue"}"{if count=="1"} class="active"{/if} rel="#tab{count}"><span>{cf_issues_number} / </span>{title}</a></h4>
+								</div>
+							</div>
+{/exp:channel:entries}
+						</div>
+					</div>
+					<a class="btn-prev" href="#">Previous</a>
+					<a class="btn-next" href="#">Next</a>
+				</div>
+			</div>
+			<section class="content-holder tab-content carousel-tab-content">
+
+{exp:channel:entries channel="issues" entry_id="not {embed:entry_id}" dynamic="no" category="{embed:category_id}"}
+				<div id="tab{count}">
+					<article class="post">
+						<h2><a href="{title_permalink="issue"}"><span>{cf_issues_number} / </span>{title}</a></h2>
+						{if cf_issues_featured_excerpt != ""}
+							{cf_issues_featured_excerpt}
+						{if:else}
+					      {exp:eehive_hacksaw words = "85" append="&hellip;" allow="<p><b><em>"}
+					        {cf_issues_description}
+					      {/exp:eehive_hacksaw}
+						{/if}
+						<h4><a href="{title_permalink="issue"}" class="more">Go to issue »</a></h4>
+					</article>
+					<div class="entries-holder">
+						<h3>In This Issue</h3>
+						<ul class="entries-list">
+						{cf_issues_reviews show_future_entries="yes" limit="3"}
+							<li>
+								<a href="{site_url}review/{cf_issues_reviews:url_title}">
+									{cf_issues_reviews:title}
+								</a>
+							</li>
+						{/cf_issues_reviews}
+
+						{cf_issues_profiles show_future_entries="yes" limit="3"}
+							<li>
+								<a href="{site_url}column/{cf_issues_profiles:url_title}">
+									{cf_issues_profiles:title}
+								</a>
+							</li>
+						{/cf_issues_profiles}
+						{cf_issues_features show_future_entries="yes" limit="3"}
+							{if cf_issues_features:channel_short_name == "features"}
+							<li>
+								<a href="{site_url}feature/{cf_issues_features:url_title}">
+									{cf_issues_features:title}
+								</a>
+							</li>
+							{if:elseif cf_issues_features:channel_short_name == "columns"}
+							<li>
+								<a href="{site_url}column/{cf_issues_features:url_title}">
+									{cf_issues_features:title} 
+								</a>
+							</li>
+							{/if}
+						{/cf_issues_features}
+						</ul>
+					</div>
+				</div>
+{/exp:channel:entries}
+
+			</section>

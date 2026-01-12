@@ -1,0 +1,238 @@
+{exp:channel:entries channel="post_event_page" limit="1" disable="member_data|pagination"}
+
+	{embed="embeds/.global_head" url_title="{url_title}" page_class="postEventPage"}
+	
+		<div id="main">
+			<div class="row">
+				<h1 class="page-heading">Post an Event</h1>
+			</div>
+
+			<div id="main-form">
+
+				{if segment_3 && segment_3 == 'success'}
+					<div class="row">
+						<h2 class="page-subheading">Success!</h2>
+						<div class="userText">Your event was posted successfully. <a href="{path='event/post'}" title="Post another event">Click here</a> if you would like to post another event.</div>
+					</div>
+				
+				{if:else}
+
+					<div class="row">
+						<h2 class="page-subheading">Our Events</h2>
+						<div class="userText">
+							{cf_post_eventp_into}
+						</div>
+				
+						<h2 class="page-subheading">Instructions</h2>
+						<div class="userText">
+							{cf_post_eventp_instructions}
+						</div>
+				
+						<h2 class="page-subheading">Form</h2>
+					</div>
+					{exp:channel:form channel="events" include_jquery="no" include_assets="no" id="post-event-form" return="event/post/success"}
+			
+						<div class="row">				
+							<div class="label">Submitter email address <span>*</span></div>
+							<div class="label-note">Email address will only be used to clarify details</div>
+							<input type="text" name="cf_events_submitter_email" id="cf_events_submitter_email" value="some@email.com" class="required" />
+						</div>
+			
+						<div class="row">				
+							<div class="label">Title <span>*</span></div>
+							<div class="label-note">Please do not use all caps or quotation marks</div>
+							<input type="text" name="title" id="title" value="Beautiful Title" class="required" />
+						</div>
+			
+						<div class="row">				
+							<div class="label">Description <span>*</span></div>
+							<div class="label-note">Limit: 500 words</div>
+							<textarea name="cf_events_description" id="cf_events_description" class="required word-limit" data-limit="500">Description</textarea>
+						</div>
+			
+						<div class="row">
+							Please list the full run for exhibitions, not only the opening or closing reception date. Special events associated with an exhibition, such as artist talks or performances, may be listed as separate events. 
+						</div>
+			
+			<!--
+						<div class="row">
+							<input type="checkbox" name="" value="" id="multi-day-event" /> <label for="multi-day-event">Multi-Day Event</label>
+						</div>
+			-->
+			
+						<div class="row">
+							<div class="cell">
+								<input type="hidden" name="cf_events_dates[start_date]" value="" id="event-start-date" class="required default" />
+								<div class="label">Start Date <span>*</span></div>
+								<div class="label-note">mm/dd/yyyy</div>
+								<input type="text" id="event-start-date-input" value="01/01/2014" />
+							</div>
+							<div class="cell">
+								<input type="hidden" name="cf_events_dates[start_time]" value="" id="event-start-time" class="required default" />
+								<div class="label">Start Time <span>*</span></div>
+								<div class="label-note">hh:mm</div>
+								<div class="time-input">
+									<input type="text" id="event-start-time-input" value="12:00" />
+								</div>
+								<div class="time-period-select">
+									<select id="event-start-time-period">
+										<option value="am" selected="selected">AM</option>
+										<option value="pm">PM</option>
+									</select>										
+								</div>
+							</div>
+						</div>
+			
+						<div class="row">
+							<div class="cell">
+								<input type="hidden" name="cf_events_dates[end_date]" value="" id="event-end-date" class="required default" />
+								<div class="label">End Date <span>*</span></div>
+								<div class="label-note">mm/dd/yyyy</div>
+								<input type="text" id="event-end-date-input" value="01/01/2014" />
+							</div>
+							<div class="cell">
+								<input type="hidden" name="cf_events_dates[end_time]" value="" id="event-end-time" class="required default" />
+								<div class="label">End Time <span>*</span></div>
+								<div class="label-note">hh:mm</div>
+								<div class="time-input">
+									<input type="text" id="event-end-time-input" value="12:00" />
+								</div>
+								<div class="time-period-select">
+									<select id="event-end-time-period">
+										<option value="am" selected="selected">AM</option>
+										<option value="pm">PM</option>
+									</select>										
+								</div>
+							</div>
+						</div>
+			
+						<div class="row">
+							<div class="input-checkbox"><input type="checkbox" name="cf_events_reception" value="y" id="event-reception-trigger" class="custom-checkbox" /> <label for="event-reception-trigger">Opening/Closing Reception</label></div>
+						</div>
+			
+						<div class="row" id="event-reception">
+							<div class="cell">
+								<input type="hidden" name="cf_events_reception_dates[start_date]" value="2014-01-01" id="event-reception-start-date" class="default" />
+								<input type="hidden" name="cf_events_reception_dates[end_date]" value="2014-01-01" id="event-reception-end-date" class="default" />
+								<div class="label">Date <span>*</span></div>
+								<div class="label-note">mm/dd/yyyy</div>
+								<input type="text" id="event-reception-start-date-input" value="01/01/2014" />
+							</div>
+							<div class="cell">
+								<input type="hidden" name="cf_events_reception_dates[start_time]" value="12:00 am" id="event-reception-start-time" class="default" />
+								<div class="label">Start Time <span>*</span></div>
+								<div class="label-note">hh:mm</div>
+								<div class="time-input">
+									<input type="text" id="event-reception-start-time-input" value="12:00" />
+								</div>
+								<div class="time-period-select">
+									<select id="event-reception-start-time-period">
+										<option value="am" selected="selected">AM</option>
+										<option value="pm">PM</option>
+									</select>										
+								</div>
+							</div>
+							<div class="cell">
+								<input type="hidden" name="cf_events_reception_dates[end_time]" value="12:00 am" id="event-reception-end-time" class="default" />
+								<div class="label">End Time <span>*</span></div>
+								<div class="label-note">hh:mm</div>
+								<div class="time-input">
+									<input type="text" id="event-reception-end-time-input" value="12:00" />
+								</div>
+								<div class="time-period-select">
+									<select id="event-reception-end-time-period">
+										<option value="am" selected="selected">AM</option>
+										<option value="pm">PM</option>
+									</select>										
+								</div>
+							</div>
+						</div>
+			
+						<div class="row">				
+							<div class="label">Event URL</div>
+							<input type="text" name="cf_events_hyperlink" id="cf_events_hyperlink" value="http://yourevent.com" />
+						</div>
+			
+						<div class="row">				
+							<div class="label">Image <span>*</span></div>
+							<div class="label-note">JPEG only</div>
+			
+							<div class="input-file-wrapper">
+								<label for="event-image"></label>
+								<div class="input-file"><input type="file" name="cf_events_image_1" id="event-image" class="required" /><button>Choose Image</button></div>
+							</div>
+							<input type="hidden" name="cf_events_image_1_directory" value="9" />
+							<input type="hidden" name="cf_events_image_1_hidden_file" value="{cf_events_image_1}{file_name}{/cf_events_image_1}" />				
+						</div>
+						<div class="row">				
+							<div class="label">Image Caption</div>
+							<div class="label-note">If appropriate, please include artist, title, year, medium and dimensions.</div>
+							<input type="text" name="cf_events_image_1_caption" id="cf_events_image_1_caption" value="Some caption" />
+						</div>
+						<div class="row venues-section">
+							<div class="label">Venue(s) <span>*</span></div>
+							<div class="input-autocomplete required" id="venues-autocomplete" data-result-wrapper=".venues-wrapper" data-slug="venues">
+								<input type="text" data-name="cf_events_venues[data][]" value="Type venue name here..." autocomplete="off" />
+							</div>
+						</div>
+						<div class="venues-wrapper"></div>
+						<div class="row">
+							<div class="label-note">Can’t find the venue you are looking for above? <a href="#" class="add-venue-trigger">Click here</a> to add a new venue.</div>
+						</div>
+						<div id="add-venue-form-wrapper" class="inline-form"></div>
+						<div class="row people-section">			
+							<div class="label">People</div>
+							<div class="label-note">People include artists, performers, curators, and all those associated with this event.</div>			
+						</div>
+			
+						<div class="row">
+							<div class="input-autocomplete" id="people-autocomplete" data-result-wrapper=".people-wrapper" data-slug="people">
+								<input type="text" data-name="cf_events_people_playa[selections][]" value="Type person name here..." autocomplete="off" />
+							</div>
+						</div>
+						<div class="people-wrapper"></div>
+						<div class="row">
+							<div class="label-note">Can’t find the person you are looking for above? <a href="#" class="add-person-trigger">Click here</a> to add a new person.</div>
+						</div>
+			
+						<div id="add-person-form-wrapper" class="inline-form"></div>
+			
+						<div class="row">				
+							<div class="label">Event Type</div>
+							<div class="label-note">Select up to two categories for your event.</div>
+			
+							{exp:channel:categories category_group="5" style="linear"}
+								<div class="input-checkbox"><input type="checkbox" name="category[]" value="{category_id}" id="post-venue-form-category-{category_id}" class="custom-checkbox" /> <label for="post-venue-form-category-{category_id}">{category_name}</label></div>
+							{/exp:channel:categories}
+			
+						</div>
+			
+						<div class="row">				
+							<div class="label">Related Events</div>
+							<div class="label-note">Are there other event listings related to this event? If so, we’ll connect them! Please list their titles here.</div>
+							<textarea name="cf_events_related_events" id="cf_events_related_events"></textarea>					
+						</div>
+		
+						<div class="row">
+							<button type="submit" id="main-form-submit-button" name="submit">Submit</button>
+						</div>			
+					{/exp:channel:form}	
+					
+				{/if}
+			
+			</div><!-- #main-form -->
+	
+			{embed="embeds/.post_event_venue_form"}
+
+			{embed="embeds/.post_event_people_form"}
+			
+			<div class="row" id="mobile-message">
+				<p>Save your eyesight!</p>
+				<p>Post your events from your tablet or computer—you'll be done in no time.</p>
+				<p>Thank you.</p>
+			</div>
+	
+		</div><!-- #main -->
+	
+	{embed="embeds/.global_foot"}
+{/exp:channel:entries}	

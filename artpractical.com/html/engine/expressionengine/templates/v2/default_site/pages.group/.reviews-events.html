@@ -1,0 +1,25 @@
+{exp:channel:entries channel="reviews_page" limit="1" disable="member_data|pagination"}
+
+	{embed="embeds/.global_head" url_title="{url_title}"}
+
+{cf_reviewseventsp_featured show_future_entries="yes"}
+
+	{embed="embeds/.reviews_events_featured" url_title="{cf_reviewseventsp_featured:url_title}"}
+
+{/cf_reviewseventsp_featured}
+
+
+		<div id="main">
+
+			{embed="embeds/.reviews_events_reviews"}
+
+			{embed="embeds/.global_ads" category_id="75"}
+
+			{embed="embeds/.reviews_events_events"}
+
+		</div>
+
+
+	{embed="embeds/.global_foot"}
+
+{/exp:channel:entries}

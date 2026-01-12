@@ -1,0 +1,9 @@
+					<div class="entries-holder">
+						<h3>Recent Entries</h3>
+						<ul class="entries-list">
+{exp:channel:entries channel="{embed:channel}" category="{embed:category_id}" orderby="date" sort="desc" limit="3" disable="member_data|pagination" dynamic="no"}
+							<li><a href="{title_permalink="column"}">{title}</a></li>
+{/exp:channel:entries}
+						</ul>
+<!-- 						<a href="{site_url}archive/search/?search_mode=all&collection=3&category={embed:category_id}" class="more">More »</a> -->
+					</div>

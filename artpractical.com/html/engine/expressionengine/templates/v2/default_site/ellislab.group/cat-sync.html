@@ -1,0 +1,43 @@
+<?php
+
+$cat_info = $this->EE->db->get('categories');
+$data_info = $this->EE->db->get('category_field_data');
+
+foreach ($data_info->result() as $row)
+{
+	$exist[] = $row->cat_id;
+}
+
+foreach ($cat_info->result() as $row)
+{
+	if (in_array($row->cat_id, $exist))
+	{
+		$fields['group_id'] = $row->group_id;
+		$fields['site_id'] = 1;
+
+echo '<h3>UPDATE</h3>';
+echo '<pre>';
+print_r($fields); 
+echo '</pre>';
+		
+		//$this->EE->db->where('cat_id', $row->cat_id);
+		//$this->EE->db->update('category_field_data', $fields);
+	}
+	else
+	{
+		$fields['cat_id'] = $row->cat_id;
+		$fields['group_id'] = $row->group_id;
+		$fields['site_id'] = 1;
+
+echo '<h3>INSERT</h3>';
+echo '<pre>';
+print_r($fields); 
+echo '</pre>';
+
+		//$this->EE->db->insert('category_field_data', $fields);
+	}
+$fields = array();
+}
+
+
+?>

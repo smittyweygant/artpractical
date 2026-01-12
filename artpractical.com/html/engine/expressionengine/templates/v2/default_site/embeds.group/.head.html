@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html  lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0 " />
+{exp:nsm_better_meta:template 
+	url_title="{embed:url_title}"
+	title_suffix=""
+}
+	<link media="screen" rel="stylesheet" href="{site_url}assets/css/all.css" type="text/css" />
+	<link media="print" rel="stylesheet" href="{site_url}assets/css/print.css" type="text/css" />
+	<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+	<script type="text/javascript">window.jQuery || document.write('<script src="js/jquery-1.8.3.min.js"><\/script>')</script>
+	<script type="text/javascript" src="{site_url}assets/js/jquery.main.js"></script>
+	<!--[if IE]><script type="text/javascript" src="{site_url}assets/js/ie.js"></script><![endif]-->
+	<!--[if lt IE 9]><link rel="stylesheet" type="text/css" href="{site_url}assets/css/ie.css" /><![endif]-->
+	<!--[if lt IE 10]><link rel="stylesheet" type="text/css" href="{site_url}assets/css/ie9.css" /><![endif]-->
+	<!-- Facebook Pixel Code -->
+	<script>
+	!function(f,b,e,v,n,t,s)
+	{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+	n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+	if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+	n.queue=[];t=b.createElement(e);t.async=!0;
+	t.src=v;s=b.getElementsByTagName(e)[0];
+	s.parentNode.insertBefore(t,s)}(window, document,'script',
+	'https://connect.facebook.net/en_US/fbevents.js');
+	fbq('init', '452598151894498');
+	fbq('track', 'PageView');
+	</script>
+	<noscript><img height="1" width="1" style="display:none"
+	src="https://www.facebook.com/tr?id=452598151894498&ev=PageView&noscript=1"
+	/></noscript>
+	<!-- End Facebook Pixel Code -->
+</head>
+<body>
+	<header id="header" class="header-stroke-{if segment_1 == "issue" OR segment_1 == "feature"}features{if:elseif segment_1 == "column" OR segment_1 == "columns"}columns{if:elseif segment_1 == "review" OR segment_1 == "reviews-events"}reviews{if:elseif segment_1 == "event"}events{if:elseif segment_1 == "archive"}default{if:elseif segment_1 == ""}default{if:else}default{/if}">
+		<nav id="nav" class="open-close">
+			<div class="row">
+				<a href="{site_url}archive/search" class="search">search</a>
+				<a class="opener" href="#">Menu</a>
+				<strong class="logo"><a href="{site_url}">AP</a></strong>
+			</div>
+			<div class="slide">
+				<ul class="accordion">
+					<li><a class="accord-opener" href="#">Publication</a>
+						<div class="drop">
+							<ul>
+{exp:channel:entries channel="issues" limit="1" disable="member_data|pagination" dynamic="no"}
+								<li><a href="{title_permalink="issue"}">Issues</a></li>
+{/exp:channel:entries}
+								<li><a href="{site_url}columns">Columns</a></li>
+								<li><a href="{site_url}reviews-events">Reviews</a></li>
+								<li><a href="{site_url}about/#write-for-us">Submit</a></li>
+							</ul>
+						</div>
+					</li>
+					<li><a class="accord-opener" href="#">Archive</a>
+						<div class="drop">
+							<ul>
+								<li><a href="{site_url}archive/search">Search</a></li>
+								<li><a href="{site_url}archive/venues">Browse</a></li>
+							</ul>
+						</div>
+					</li>
+					<li><a class="accord-opener" href="#">Events Calendar</a>
+						<div class="drop">
+							<ul>
+								<li><a href="{site_url}reviews-events/#events-current">Current</a></li>
+								<li><a href="{site_url}reviews-events/#events-upcoming">Upcoming</a></li>
+								<li><a href="{site_url}event/post">Post&nbsp;an&nbsp;Event</a></li>
+							</ul>
+						</div>
+					</li>
+					<li><a class="accord-opener" href="#">About</a>
+						<div class="drop">
+							<ul>
+								<li><a href="{site_url}about/#mission">Mission</a></li>
+								<li><a href="{site_url}about/#our-partners">Our&nbsp;Partners</a></li>
+								<li><a href="{site_url}about/#who-we-are">Who&nbsp;We&nbsp;Are</a></li>
+								<li><a href="{site_url}about/#subscribe">Subscribe</a></li>
+							</ul>
+						</div>
+					</li>
+					<li><a class="accord-opener" href="#">Support</a>
+						<div class="drop">
+							<ul>
+								<li><a href="{site_url}support/#donate">Donate</a></li>
+								<li><a href="{site_url}support/#advertise">Advertise</a></li>
+								<li><a href="{site_url}support/#acac">ACAC</a></li>
+							</ul>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</nav>
+	</header>
+	<div id="wrapper">
+		<img src="{site_url}assets/images/logo.png" class="print-logo" alt="image description" width="43" height="43" />
+

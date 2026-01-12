@@ -1,0 +1,108 @@
+{exp:channel:entries channel="reviews" show_future_entries="yes" limit="1" disable="member_data|pagination"}
+
+{embed="embeds/.global_head" url_title="{url_title}"}
+
+		<div id="main">
+			<div class="intro">
+			{if entry_date > 1378944000}
+				<img src="{cf_reviews_images}{if row_count == "1" AND cover == "y"}{image:1024_427}{/if}{/cf_reviews_images}" alt="{title}" />
+			{/if}
+			</div>
+			<article class="article article-review">
+				<aside class="aside">
+
+					{s_article_share}
+{!--
+				{cf_reviews_slideshow_1}
+					{if row_count == "1"}
+					<a href="#" class="slideshow-link">See Slideshow</a>
+					{/if}
+				{/cf_reviews_slideshow_1}
+--}
+				</aside>
+
+				{categories show_group="3"}
+					<h2>{parents field="cf_issues_reviews" orderby="date" sort="asc"}{if parents:count == "1"}<a href="{site_url}issue/{parents:url_title}">{parents:cf_issues_number}</a> / {/if}<a href="{site_url}reviews-events">{/parents}{category_name}</a></h2>
+				{/categories}
+
+				<h1>{title}</h1>
+				<span class="author">
+					By {cf_reviews_authors backspace="2"}<a href="{site_url}archive/contributor/{cf_reviews_authors:url_title}"}>{cf_reviews_authors:title}</a>, {/cf_reviews_authors}
+				</span>
+				<em class="date">{entry_date format="%F %j, %Y"}</em>
+
+				<span class="alignment-box">
+
+				{cf_reviews_events}
+					{embed="embeds/.review_events" url_title="{cf_reviews_events:url_title}" type="sidebar"}
+				{/cf_reviews_events}
+
+
+	{cf_reviews_images}
+		{s_article_jump_images}
+	{/cf_reviews_images}
+
+	{cf_reviews_videos}
+		{s_article_jump_videos}
+	{/cf_reviews_videos}
+
+	{cf_reviews_soundcloud}
+		{s_article_jump_soundcloud}
+	{/cf_reviews_soundcloud}
+
+	{cf_reviews_slideshow_1}
+		{exp:mx_jumper:put name="slideshow_1_image_{row_count}"}
+			{s_article_jump_slideshows}
+		{/exp:mx_jumper:put}
+	{/cf_reviews_slideshow_1}
+
+	{cf_reviews_slideshow_2}
+		{exp:mx_jumper:put name="slideshow_2_image_{row_count}"}
+			{s_article_jump_slideshows}
+		{/exp:mx_jumper:put}
+	{/cf_reviews_slideshow_2}
+
+	{exp:mx_jumper:out_global}
+		{cf_reviews_content}
+	{/exp:mx_jumper:out_global}
+
+				{cf_reviews_events}
+					{embed="embeds/.review_events" url_title="{cf_reviews_events:url_title}" type="bottom"}
+				{/cf_reviews_events}
+
+				</span>
+			</article>
+
+				{cf_reviews_notes}
+
+					{if row_count == "1"}
+			<section class="box">
+				<h2>Notes</h2>
+				<div class="text">
+					<ol>
+					{/if}
+
+					{exp:eehive_hacksaw allow="<li><a><b><em><strong>"}
+						<li>{note}</li>
+					{/exp:eehive_hacksaw}
+
+					{if row_count == "{cf_reviews_notes:total_rows}"}
+					</ol>
+				</div>
+			</section>
+					{/if}
+
+				{/cf_reviews_notes}
+
+			{s_article_comments}
+
+			{cf_reviews_related_content}
+
+{s_article_related}
+
+			{/cf_reviews_related_content}
+		</div>
+
+{embed="embeds/.global_foot"}
+
+{/exp:channel:entries}

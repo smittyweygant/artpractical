@@ -1,0 +1,38 @@
+			<section class="posts-holder">
+				<h2>Essays & Podcasts</h2>
+				<h3>Recent</h3>
+				<div class="holder">
+
+{exp:channel:entries 
+	channel="columns" 
+	orderby="date" 
+	sort="desc" 
+	limit="56" 
+	disable="member_data|pagination" 
+	dynamic="no"
+	start_on="2013-09-01 00:00"}
+
+					<article class="post">
+						<a href="{title_permalink="column"}"><img src="{cf_columns_images}{if row_count == "1" AND cover == "y"}{image:220_124}{/if}{/cf_columns_images}" alt="{title}" width="220" height="124" /></a>
+						<em class="author">
+						{if "{categories show='31'}y{/categories}" == "y"}
+							By {cf_columns_author_oped:title}
+						{if:else}
+							By {cf_columns_authors backspace="2"}{cf_columns_authors:title}, {/cf_columns_authors}
+						{/if}
+						</em>
+						<h4><a href="{title_permalink="column"}">{title}</a></h4>
+						<span class="type">{categories show_group="4"}{category_name}{/categories}</span>
+						{cf_columns_excerpt}
+						<a href="{title_permalink="column"}">More &#187;</a>
+					</article>
+
+{/exp:channel:entries}
+
+				</div>
+			</section>
+
+
+
+
+

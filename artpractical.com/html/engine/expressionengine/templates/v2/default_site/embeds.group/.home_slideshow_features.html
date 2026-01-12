@@ -1,0 +1,13 @@
+{exp:channel:entries 
+	channel="features" 
+	entry_id="{embed:entry_id}" 
+	limit="1" 
+	disable="member_data|pagination"}
+
+	{parents field="cf_issues_features"}
+						<a href="{path='issue'}/{parents:url_title}/#features">
+							More Features &#187;
+						</a>
+	{/parents}
+
+{/exp:channel:entries}

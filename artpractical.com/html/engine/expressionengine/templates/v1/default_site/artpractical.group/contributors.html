@@ -1,0 +1,139 @@
+{preload_replace:my_channel="authors"}
+{preload_replace:my_template_group="artpractical"}
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset={charset}">
+{exp:nsm_better_meta:template 
+	title="Contributors"
+}
+<link rel='stylesheet' type='text/css' media='screen' href='{site_url}screen/'>
+{embed="artpractical/scripts"}
+</head>
+
+<body id="bodyContributors">
+<div id="wrapper">
+	<div id="header">
+		{embed="artpractical/navigation"}
+	</div>
+	{embed="artpractical/precontent"}
+	<div id="main">
+		<div id="content">	
+			<div class="wrapH2">
+				<h2>Contributors</h2>
+				<!-- AddThis Button BEGIN -->
+				<div class="addthis_toolbox addthis_default_style">
+					<a href="http://www.addthis.com/bookmark.php?v=250&amp;username=xa-4bd0b41629c3747a" class="addthis_button_compact">Share</a>
+				</div>
+				<script type="text/javascript" src="http://s7.addthis.com/js/250/addthis_widget.js#username=xa-4bd0b41629c3747a"></script>
+				<!-- AddThis Button END -->		
+			</div>		
+			<div id="colOne">
+				<h3>Feature Contributors</h3>
+				<ul>
+					{exp:channel:entries channel="{my_channel}" limit="200" orderby="title" sort="asc" disable="categories|category_fields|member_data" dynamic="off"}
+						{if contributor_type == "Feature Contributor"}
+						<li>
+							<a href="{title_permalink='contributor'}">
+								{title}
+							</a>
+						</li>
+						{/if}
+					{/exp:channel:entries}
+					<br><br>
+				</ul>
+				<h3>Review Contributors</h3>
+				<ul>
+					{exp:channel:entries channel="{my_channel}" limit="200" orderby="title" sort="asc" disable="categories|category_fields|member_data" dynamic="off"}
+						{if contributor_type == "Review Contributor"}
+						<li>
+							<a href="{title_permalink='contributor'}">
+								{title}
+							</a>
+						</li>
+						{/if}
+					{/exp:channel:entries}
+					<br><br>
+				</ul>
+				<h3>Shotgun Review Contributors</h3>
+				<ul>
+					{exp:channel:entries channel="{my_channel}" limit="200" orderby="title" sort="asc" disable="categories|category_fields|member_data" dynamic="off"}
+						{if contributor_type == "Shotgun Contributor"}
+						<li>
+							<a href="{title_permalink='contributor'}">
+								{title}
+							</a>
+						</li>
+						{/if}
+					{/exp:channel:entries}
+					<br><br>
+				</ul>
+			</div>
+			<!-- #colOne -->
+			
+			<div id="colTwo">
+				<h3>Editors</h3>
+				<ul>
+					{exp:channel:entries channel="{my_channel}" limit="200" orderby="title" sort="asc" disable="categories|category_fields|member_data" dynamic="off"}
+						{if contributor_type == "Editor"}
+						<li>
+							<a href="{title_permalink='contributor'}">
+								{title}
+							</a>
+						</li>
+						{/if}
+					{/exp:channel:entries}
+					<br><br>
+				</ul>
+				<h3>Partners</h3>
+				<ul>
+					{exp:channel:entries channel="{my_channel}" limit="200" orderby="title" sort="asc" disable="categories|category_fields|member_data" dynamic="off"}
+						{if contributor_type == "Partner"}
+						<li>
+							<a href="{title_permalink='contributor'}">
+								{title}
+							</a>
+						</li>
+						{/if}
+					{/exp:channel:entries}
+					<br><br>
+				</ul>
+				<h3>ACAC Writing Fellows</h3>
+				<ul>
+					{exp:channel:entries channel="{my_channel}" limit="200" orderby="title" sort="asc" disable="categories|category_fields|member_data" dynamic="off"}
+						{if contributor_type == "ACAC Writing Fellow"}
+						<li>
+							<a href="{title_permalink='contributor'}">
+								{title}
+							</a>
+						</li>
+						{/if}
+					{/exp:channel:entries}
+					<br><br>
+				</ul>	
+				<h3>Occasional Contributors</h3>
+				<ul>
+					{exp:channel:entries channel="{my_channel}" limit="200" orderby="title" sort="asc" disable="categories|category_fields|member_data" dynamic="off"}
+						{if contributor_type == "Occasional Contributor"}
+						<li>
+							<a href="{title_permalink='contributor'}">
+								{title}
+							</a>
+						</li>
+						{/if}
+					{/exp:channel:entries}
+					<br><br>
+				</ul>
+			</div>
+			<!-- #colTwo -->	
+		</div>
+		<!-- #content -->	
+		{embed="artpractical/sidebar"}
+	</div>
+	<!-- #main -->
+	{embed="artpractical/footer"}
+</div>
+<!-- #wrapper -->
+</body>
+</html>

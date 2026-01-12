@@ -1,0 +1,127 @@
+{exp:channel:entries channel="features" show_future_entries="yes" limit="1" disable="member_data|pagination"}
+
+{embed="embeds/.global_head" url_title="{url_title}"}
+
+		<div id="main">
+			<div class="intro">
+			{if entry_date > 1378944000}
+				<img src="{cf_features_images}{if row_count == "1" AND cover == "y"}{image:1024_427}{/if}{/cf_features_images}" alt="{title}" />
+			{/if}
+			</div>
+
+
+			<article class="article article-feature">
+				<aside class="aside">
+
+					{s_article_share}
+{!--
+				{cf_features_slideshow_1}
+					{if row_count == "1"}
+					<a href="#" class="slideshow-link">See Slideshow</a>
+					{/if}
+				{/cf_features_slideshow_1}
+--}
+				</aside>
+
+			{parents field="cf_issues_features"}
+				{if parents:count == "1"}
+					<h2>
+						<a href="{site_url}issue/{parents:url_title}">
+						{parents:cf_issues_number} / {parents:title}
+						</a>
+					</h2>
+				{/if}
+			{/parents}
+
+				<h1>{title}</h1>
+				<span class="author">
+					By {cf_features_authors backspace="2"}<a href="{site_url}archive/contributor/{cf_features_authors:url_title}">{cf_features_authors:title}</a>, {/cf_features_authors}
+				</span>
+				<em class="date">{entry_date format="%F %j, %Y"}</em>
+
+			{if entry_date < 1378944000}
+			<div class="visual">
+			{cf_features_images}
+				{if cover == "y"}
+					<img src="{image}" alt="">
+					{exp:eehive_hacksaw allow="<span><a><b><em><i><strong>"}
+					<span class="title">{caption}</span>
+					{/exp:eehive_hacksaw}
+				{/if}
+			{/cf_features_images}
+			</div>
+			{/if}
+
+	{cf_features_images}
+		{s_article_jump_images}
+	{/cf_features_images}
+
+	{cf_features_videos}
+		{s_article_jump_videos}
+	{/cf_features_videos}
+
+	{cf_features_soundcloud}
+		{s_article_jump_soundcloud}
+	{/cf_features_soundcloud}
+
+	{cf_features_slideshow_1}
+		{exp:mx_jumper:put name="slideshow_1_image_{row_count}"}
+			{s_article_jump_slideshows}
+		{/exp:mx_jumper:put}
+	{/cf_features_slideshow_1}
+
+	{cf_features_slideshow_2}
+		{exp:mx_jumper:put name="slideshow_2_image_{row_count}"}
+			{s_article_jump_slideshows}
+		{/exp:mx_jumper:put}
+	{/cf_features_slideshow_2}
+
+	{cf_features_slideshow_3}
+		{exp:mx_jumper:put name="slideshow_3_image_{row_count}"}
+			{s_article_jump_slideshows}
+		{/exp:mx_jumper:put}
+	{/cf_features_slideshow_3}
+
+	{exp:mx_jumper:out_global}
+		{cf_features_content}
+	{/exp:mx_jumper:out_global}
+
+			</article>
+
+
+				{cf_features_notes}
+
+					{if row_count == "1"}
+			<section class="box">
+				<h2>Notes</h2>
+				<div class="text">
+					<ol>
+					{/if}
+
+					{exp:eehive_hacksaw allow="<li><a><b><em><strong>"}
+						<li>{note}</li>
+					{/exp:eehive_hacksaw}
+
+					{if row_count == "{cf_features_notes:total_rows}"}
+					</ol>
+				</div>
+			</section>
+					{/if}
+
+				{/cf_features_notes}
+
+
+
+			{s_article_comments}
+
+			{cf_features_related_content}
+
+{s_article_related}
+
+			{/cf_features_related_content}
+
+		</div>
+
+{embed="embeds/.global_foot"}
+
+{/exp:channel:entries}

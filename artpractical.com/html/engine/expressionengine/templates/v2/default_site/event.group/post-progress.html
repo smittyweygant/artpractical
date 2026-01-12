@@ -1,0 +1,160 @@
+{embed="embeds/.global_head" url_title="{url_title}"}
+
+	<div id="main">
+	<h1>Post an event!</h1>
+	<p class="required">Required fields are marked with <em>*</em></p>
+<style>
+.form-event {}
+#ui-datepicker-div {
+	background-color:#fff;
+}
+
+.form-event-input-text input {
+	border: 1px solid #ccc;
+	margin:0 0 15px 0;
+}
+.form-event-low-dates {
+	margin:0 0 15px 0;
+}
+.form-event-low-dates input {
+	border: 1px solid #ccc;
+}
+.form-event-relationship {
+	margin:0 0 15px 0;
+	min-height:56px;
+	width:220px;
+}
+#cf_events_people {
+	height:250px;
+	width: 400px;
+}
+.form-event-file {
+	margin:0 0 15px 0;
+}
+.form-event-categories {
+	margin:0 0 15px 0;
+}
+.form-event-textarea textarea {
+	border: 1px solid #ccc;
+	height:200px;
+	width:400px;
+	margin:0 0 15px 0;
+}
+.form-event-input-text label,
+.form-event-textarea label,
+.form-event-categories label{
+	display:block;
+}
+.form-event-relationship label em,
+.form-event-input-text label em,
+.form-event-textarea label em,
+.form-event-file label em,
+.form-event-label em,
+.required em {
+	color:red;
+}
+.form-event-submit input {
+	border:1px solid #ccc;
+	background-color: #eee;
+	margin:0 0 50px 0;
+	color:#333;
+}
+#categories {
+	border: 1px solid #ccc;
+	width:200px;
+	height:145px;
+}
+</style>
+
+{exp:channel:form 
+	channel="events" 
+	return="event/thanks"
+	include_jquery="no"
+	status="Pending"
+	datepicker="yes"
+	rules:cf_events_description="required|min_length[10]"
+	rules:cf_events_image_1="required"
+	rules:cf_events_dates="required"
+	rules:cf_events_submitter_email="required"
+	logged_out_member_id="299"}
+
+	<div class="form-event-input-text">
+		<label for="cf_events_submitter_email">Submitter Email Address<em>*</em></label>
+		<input type="text" id="cf_events_submitter_email" name="cf_events_submitter_email">
+	</div>
+	<div class="form-event-input-text">
+		<label for="title">Title<em>*</em></label>
+		<input name="title" type="text">
+	</div>
+	<div class="form-event-textarea">
+		<label for="cf_events_description">Description<em>*</em></label>
+		<textarea name="cf_events_description"></textarea>
+	</div>
+
+	<div class="form-event-input-text">
+		<label for="cf_events_hyperlink">Hyperlink</label>
+		<input type="text" id="cf_events_hyperlink" name="cf_events_hyperlink">
+	</div>
+
+	{custom_fields}
+
+
+
+		{if relationships}
+			<div class="form-event-relationship">
+			{if field_name == "cf_events_venues"}
+				<label for="cf_events_venues">Venue</label>
+				<select id="{field_name}" name="{field_name}[data][]">
+				{options}
+				<option value="{option_value}"{selected}>{option_name}</option>
+				{/options}
+				</select>
+			{/if}
+			{if field_name == "cf_events_people"}
+				<label for="cf_events_people">People</label>
+				<select id="{field_name}" multiple="multiple" name="{field_name}[data][]">
+				{options}
+				<option value="{option_value}"{selected}>{option_name}</option>
+				{/options}
+				</select>
+			{/if}
+			</div>
+		{/if}
+
+		{if file}
+		<div class="form-event-file">
+			<label for="">Image<em>*</em></label>
+			{display_field}
+		</div>
+		{/if}
+
+		{if grid}
+			{display_field}
+		{/if}
+
+	{/custom_fields}
+
+	<div class="form-event-low-dates">
+		<label class="form-event-label" for="">Dates<em>*</em></label>
+		{field:cf_events_dates} 
+	</div>
+
+
+	{category_menu}
+	<div class="form-event-categories">
+		<label for="category[]">Event Type</label>
+		<select name="category[]" id="categories" size="4" multiple="multiple">
+			{select_options}
+		</select>
+	</div>
+	{/category_menu}
+
+	<div class="form-event-submit">
+		<input type="submit" value="Submit">
+	</div>
+
+{/exp:channel:form}
+
+	</div>
+
+{embed="embeds/.global_foot"}

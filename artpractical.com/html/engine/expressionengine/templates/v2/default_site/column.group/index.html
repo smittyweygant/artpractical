@@ -1,0 +1,140 @@
+{exp:channel:entries channel="columns" show_future_entries="yes" limit="1" disable="member_data|pagination"}
+
+{embed="embeds/.global_head" url_title="{url_title}"}
+
+		<div id="main">
+			<div class="intro">
+			{if entry_date > 1378944000}
+				<img src="{cf_columns_images}{if row_count == "1" AND cover == "y"}{image:1024_427}{/if}{/cf_columns_images}" alt="{title}" />
+			{/if}
+			</div>
+			<article class="article article-column">
+				<aside class="aside">
+
+					{s_article_share}
+{!--
+				{cf_columns_slideshow_1}
+					{if row_count == "1"}
+					<a href="#" class="slideshow-link">See Slideshow</a>
+					{/if}
+				{/cf_columns_slideshow_1}
+--}
+				</aside>
+
+				{categories show_group="4"}
+					<h2><a href="{site_url}columns/#carousel-columns">{category_name}</a></h2>
+				{/categories}
+
+				<h1>{title}</h1>
+				<span class="author">
+				{if "{categories show='31'}y{/categories}" == "y"}
+					{if cf_columns_author_oped:title}
+						By {cf_columns_author_oped:title}
+					{/if}
+				{if:else}
+					By {cf_columns_authors backspace="2"}<a href="{site_url}archive/contributor/{cf_columns_authors:url_title}">{cf_columns_authors:title}</a>, {/cf_columns_authors}
+				{/if}
+				</span>
+				<em class="date">{entry_date format="%F %j, %Y"}</em>
+
+				{categories show_group="4"}
+					{if category_id == 32}
+						{if entry_date < 1378944000}
+							{embed="embeds/.columns_cover_legacy" entry_id="{entry_id}"}
+						{/if}
+					{/if}
+				{/categories}
+
+				<div id="column-description">
+				{categories show_group="4"}
+					<p><em>{category_description}</em></p>
+				{/categories}
+				</div>
+				<hr/ class="column-description-divider">
+
+	{if "{categories show='31'}y{/categories}" == "y"}
+		{cf_columns_related_articles}
+			{if cf_columns_related_articles:channel_short_name == "columns"}
+				<p>
+					In response to "<a href="{site_url}column/{cf_columns_related_articles:url_title}">{cf_columns_related_articles:title}</a>"
+				</p>
+			{if:elseif cf_columns_related_articles:channel_short_name == "reviews"}
+				<p>
+					In response to "<a href="{site_url}review/{cf_columns_related_articles:url_title}">{cf_columns_related_articles:title}</a>"
+				</p>
+			{if:elseif cf_columns_related_articles:channel_short_name == "features"}
+				<p>
+					In response to "<a href="{site_url}feature/{cf_columns_related_articles:url_title}">{cf_columns_related_articles:title}</a>"
+				</p>
+			{/if}
+		{/cf_columns_related_articles}
+	{/if}
+
+	{cf_columns_images}
+		{s_article_jump_images}
+	{/cf_columns_images}
+
+	{cf_columns_videos}
+		{s_article_jump_videos}
+	{/cf_columns_videos}
+
+	{cf_columns_soundcloud}
+		{s_article_jump_soundcloud}
+	{/cf_columns_soundcloud}
+
+	{cf_columns_slideshow_1}
+		{exp:mx_jumper:put name="slideshow_1_image_{row_count}"}
+			{s_article_jump_slideshows}
+		{/exp:mx_jumper:put}
+	{/cf_columns_slideshow_1}
+
+	{cf_columns_slideshow_2}
+		{exp:mx_jumper:put name="slideshow_2_image_{row_count}"}
+			{s_article_jump_slideshows}
+		{/exp:mx_jumper:put}
+	{/cf_columns_slideshow_2}
+
+	{exp:mx_jumper:out_global}
+		{cf_columns_content}
+	{/exp:mx_jumper:out_global}
+
+			</article>
+
+
+				{cf_columns_notes}
+
+					{if row_count == "1"}
+			<section class="box">
+				<h2>Notes</h2>
+				<div class="text">
+					<ol>
+					{/if}
+
+					{exp:eehive_hacksaw allow="<li><a><b><em><strong>"}
+						<li>{note}</li>
+					{/exp:eehive_hacksaw}
+
+					{if row_count == "{cf_columns_notes:total_rows}"}
+					</ol>
+				</div>
+			</section>
+					{/if}
+
+				{/cf_columns_notes}
+
+
+			{s_article_comments}
+
+
+			{cf_columns_related_content}
+
+{s_article_related}
+
+			{/cf_columns_related_content}
+
+
+		</div>
+
+{embed="embeds/.global_foot"}
+
+{/exp:channel:entries}

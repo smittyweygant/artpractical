@@ -1,0 +1,36 @@
+{exp:channel:entries 
+	channel="events" 
+	url_title="{embed:url_title}"
+	show_future_entries="yes" 
+	dynamic="no" 
+	limit="1" 
+	disable="member_data|pagination"}
+				{if embed:type == "sidebar"}
+					<div class="gallery-info">
+						<h2 class="view-heading">On View</h2>
+					{cf_events_venues}
+						<h3>{cf_events_venues:title}</h3>
+					{/cf_events_venues}
+						<em class="date">{cf_events_dates:start_date format="%F %j"} - {cf_events_dates:end_date format="%F %j, %Y"}</em>
+					{categories show_group="5"}
+						<em class="group">{category_name}</em>
+					{/categories}
+					</div>
+				{if:elseif embed:type == "bottom"}
+					<p class="p-view">
+						<em>{title}</em> is on view at 
+						{cf_events_venues}
+							{if cf_events_venues:cf_venues_website}
+								<a href="{cf_events_venues:cf_venues_website}" target="_blank">{cf_events_venues:title}</a>,
+							{if:else}
+								{cf_events_venues:title},
+							{/if}
+
+							{if cf_events_venues:cf_venues_city}
+								in {cf_events_venues:cf_venues_city},
+							{/if}
+						{/cf_events_venues}
+						through {cf_events_dates:end_date format="%F %j, %Y"}.
+					</p>
+				{/if}
+{/exp:channel:entries}

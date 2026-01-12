@@ -1,0 +1,17 @@
+@charset "UTF-8";
+
+#wrapper #header h1 { width:93px; margin:14px auto 0 auto; }
+
+#wrapper #header #navigation { display:none; }
+#wrapper #header #search { display:none; }
+#wrapper #precontent { display:none; }
+#wrapper #main #sidebar { display:none; }
+
+.wrapH2 div { display:none; }
+#wrapper #main #content #panelFeatures a.featureMore {display:none;}
+.pagination { display:none; }
+a {text-decoration:none;color:#66944f;}
+
+ul, ul li { margin-left:0; padding-left:0; list-style:none; }
+
+#butPrint { display:none; }

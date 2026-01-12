@@ -1,0 +1,179 @@
+{exp:channel:entries channel="issues" limit="1" disable="member_data|pagination" url_title="{segment_2}"}
+
+	{embed="embeds/.global_head" url_title="{url_title}"}
+
+		<div class="intro issue">
+			
+			{if "{categories show_group='1' limit='1'}{bg_color}{/categories}" != ""}
+				<div class="solid-color" style="background-color: {categories show_group='1' limit='1'}{bg_color}{/categories}"></div>
+			{if:else}
+				<img src="{cf_issues_cover:1024_576}" alt="{title}" />
+			{/if}
+			
+			{!--{if "{categories show="5"}y{/categories}" == "y" OR "{categories show="88"}y{/categories}" == "y"}<img src="{cf_issues_cover:1024_576}" alt="{title}" />{/if}--}
+
+
+			{!-- <header class="{if '{categories show="5"}y{/categories}' != 'y' AND'{categories show="88"}y{/categories}' != 'y'}issue-heading {/if}slide-heading">--}
+			<header class="slide-heading">
+				<strong class="title">Issue</strong>
+				<h1><span>{cf_issues_number} /</span> {title}</h1>
+				<em class="author">{cf_issues_publish_date format="%F %j %Y"}</em>
+			</header>
+		</div>
+		<div id="main">
+			<article class="text-box">
+				<header>
+					<span class="caption">{cf_issues_cover_caption}</span>
+					<h2>Introduction</h2>
+				{cf_issues_editor}
+					<h3>
+						<a href="{site_url}archive/contributor/{cf_issues_editor:url_title}">
+							{cf_issues_editor:title}
+						</a>
+					</h3>
+				{/cf_issues_editor}
+				</header>
+				<div class="text">
+					{cf_issues_description}
+				</div>
+			</article>
+
+	{cf_issues_features show_future_entries="yes"}
+		{if cf_issues_features:count == "1"}
+			<section class="posts-holder">
+				<h2 class="features-heading">Features</h2>
+				<span id="features"></span>
+				<div class="holder">
+		{/if}
+
+		{if cf_issues_features:channel_short_name == "features"}
+					<article class="post">
+						<img src="{cf_issues_features:cf_features_images}{if row_count == "1" AND cover == "y"}{image:220_124}{/if}{/cf_issues_features:cf_features_images}" alt="{cf_issues_features:title}" width="220" height="124" />
+						<h4><a href="{site_url}feature/{cf_issues_features:url_title}">{cf_issues_features:title}</a></h4>
+						{embed="embeds/.tiles_authors" channel="{cf_issues_features:channel_short_name}" url_title="{cf_issues_features:url_title}"}
+						{cf_issues_features:cf_features_excerpt}
+						<a href="{site_url}feature/{cf_issues_features:url_title}">More &#187;</a>
+					</article>
+		{/if}
+		{if cf_issues_features:channel_short_name == "columns"}
+					<article class="post">
+						<img src="{cf_issues_features:cf_columns_images}{if row_count == "1" AND cover == "y"}{image:220_124}{/if}{/cf_issues_features:cf_columns_images}" alt="{cf_issues_features:title}" width="220" height="124" />
+						<h4><a href="{site_url}column/{cf_issues_features:url_title}">{cf_issues_features:title}</a></h4>
+						{embed="embeds/.tiles_authors" channel="{cf_issues_features:channel_short_name}" url_title="{cf_issues_features:url_title}"}
+						{cf_issues_features:cf_columns_excerpt}
+						<a href="{site_url}column/{cf_issues_features:url_title}">More &#187;</a>
+					</article>
+		{/if}
+		{if cf_issues_features:count == cf_issues_features:total_results}
+				</div>
+			</section>
+
+		{/if}
+	{/cf_issues_features}
+
+
+	{cf_issues_profiles show_future_entries="yes"}
+		{if cf_issues_profiles:count == "1"}
+			<section class="posts-holder">
+				<h2 class="columns-heading">Profiles</h2>
+				<div class="holder">
+		{/if}
+
+					<article class="post">
+						<img src="{cf_issues_profiles:cf_columns_images}{if row_count == "1" AND cover == "y"}{image:220_124}{/if}{/cf_issues_profiles:cf_columns_images}" alt="{cf_issues_profiles:title}" width="220" height="124" />
+						<h4><a href="{site_url}column/{cf_issues_profiles:url_title}">{cf_issues_profiles:title}</a></h4>
+						{embed="embeds/.tiles_authors" channel="{cf_issues_profiles:channel_short_name}" url_title="{cf_issues_profiles:url_title}"}
+						{cf_issues_profiles:cf_columns_excerpt}
+						<a href="{site_url}column/{cf_issues_profiles:url_title}">More &#187;</a>
+					</article>
+
+		{if cf_issues_profiles:count == cf_issues_profiles:total_results}
+				</div>
+			</section>
+
+		{/if}
+	{/cf_issues_profiles}
+
+
+	{cf_issues_columns show_future_entries="yes"}
+		{if cf_issues_columns:count == "1"}
+			<section class="posts-holder">
+				<h2 class="columns-heading">Columns</h2>
+				<div class="holder">
+		{/if}
+
+					<article class="post">
+						<img src="{cf_issues_columns:cf_columns_images}{if row_count == "1" AND cover == "y"}{image:220_124}{/if}{/cf_issues_columns:cf_columns_images}" alt="{cf_issues_columns:title}" width="220" height="124" />
+						<h4><a href="{site_url}column/{cf_issues_columns:url_title}">{cf_issues_columns:title}</a></h4>
+						{embed="embeds/.tiles_authors" channel="{cf_issues_columns:channel_short_name}" url_title="{cf_issues_columns:url_title}"}
+						{cf_issues_columns:cf_columns_excerpt}
+						<a href="{site_url}column/{cf_issues_columns:url_title}">More &#187;</a>
+					</article>
+
+		{if cf_issues_columns:count == cf_issues_columns:total_results}
+				</div>
+			</section>
+
+		{/if}
+	{/cf_issues_columns}
+
+	{cf_issues_reviews show_future_entries="yes"}
+		{if cf_issues_reviews:count == "1"}
+			<section class="posts-holder">
+				<h2 class="reviews-heading">Reviews</h2>
+				<div class="holder">
+		{/if}
+					<article class="post">
+						<img src="{cf_issues_reviews:cf_reviews_images}{if row_count == "1" AND cover == "y"}{image:220_124}{/if}{/cf_issues_reviews:cf_reviews_images}" alt="{cf_issues_reviews:title}" width="220" height="124" />
+						{embed="embeds/.tiles_authors" channel="{cf_issues_reviews:channel_short_name}" url_title="{cf_issues_reviews:url_title}"}
+						<h4><a href="{site_url}review/{cf_issues_reviews:url_title}">{cf_issues_reviews:title}</a></h4>
+						<span class="type">{cf_issues_reviews:cf_reviews_venues}{cf_issues_reviews:cf_reviews_venues:title}{/cf_issues_reviews:cf_reviews_venues}</span>						
+						<a href="{site_url}review/{cf_issues_reviews:url_title}">More &#187;</a>
+					</article>
+
+		{if cf_issues_reviews:count == cf_issues_reviews:total_results}
+				</div>
+			</section>
+
+		{/if}
+	{/cf_issues_reviews}
+
+	{cf_issues_reviews_shotgun show_future_entries="yes"}
+		{if cf_issues_reviews_shotgun:count == "1"}
+			<section class="posts-holder">
+				<h2 class="reviews-heading">Shotgun</h2>
+				<div class="holder">
+		{/if}
+
+					<article class="post">
+				{cf_issues_reviews_shotgun:cf_reviews_images}
+					{if row_count == "1" AND cover == "y"}
+						<img src="{image:220_124}" alt="{cf_issues_reviews_shotgun:title}" width="220" height="124" />
+					{/if}
+				{/cf_issues_reviews_shotgun:cf_reviews_images}
+						{embed="embeds/.tiles_authors" channel="{cf_issues_reviews_shotgun:channel_short_name}" url_title="{cf_issues_reviews_shotgun:url_title}"}
+						<h4><a href="{site_url}review/{cf_issues_reviews_shotgun:url_title}">{cf_issues_reviews_shotgun:title}</a></h4>
+						<span class="type">{cf_issues_reviews_shotgun:cf_reviews_venues}{cf_issues_reviews_shotgun:cf_reviews_venues:title}{/cf_issues_reviews_shotgun:cf_reviews_venues}</span>										
+						<a href="{site_url}review/{cf_issues_reviews_shotgun:url_title}">More &#187;</a>
+					</article>
+
+		{if cf_issues_reviews_shotgun:count == cf_issues_reviews_shotgun:total_results}
+				</div>
+			</section>
+
+		{/if}
+	{/cf_issues_reviews_shotgun}
+
+			{embed="embeds/.global_ads" category_id="75"}
+
+	{exp:gwcode_categories entry_id="{entry_id}" style="linear" group_id="1" entry_count="yes"}
+		{if entry_count > 1 AND cat_count == "1"}
+			{embed="embeds/.issue_issues" category_id="{cat_id}" entry_id="{entry_id}"}
+		{/if}
+	{/exp:gwcode_categories}
+
+		</div>
+
+	{embed="embeds/.global_foot"}
+
+{/exp:channel:entries}

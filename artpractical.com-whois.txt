@@ -1,0 +1,125 @@
+% IANA WHOIS server
+% for more information on IANA, visit http://www.iana.org
+% This query returned 1 object
+
+refer:        whois.verisign-grs.com
+
+domain:       COM
+
+organisation: VeriSign Global Registry Services
+address:      12061 Bluemont Way
+address:      Reston VA 20190
+address:      United States of America (the)
+
+contact:      administrative
+name:         Registry Customer Service
+organisation: VeriSign Global Registry Services
+address:      12061 Bluemont Way
+address:      Reston VA 20190
+address:      United States of America (the)
+phone:        +1 703 925-6999
+fax-no:       +1 703 948 3978
+e-mail:       info@verisign-grs.com
+
+contact:      technical
+name:         Registry Customer Service
+organisation: VeriSign Global Registry Services
+address:      12061 Bluemont Way
+address:      Reston VA 20190
+address:      United States of America (the)
+phone:        +1 703 925-6999
+fax-no:       +1 703 948 3978
+e-mail:       info@verisign-grs.com
+
+nserver:      A.GTLD-SERVERS.NET 192.5.6.30 2001:503:a83e:0:0:0:2:30
+nserver:      B.GTLD-SERVERS.NET 192.33.14.30 2001:503:231d:0:0:0:2:30
+nserver:      C.GTLD-SERVERS.NET 192.26.92.30 2001:503:83eb:0:0:0:0:30
+nserver:      D.GTLD-SERVERS.NET 192.31.80.30 2001:500:856e:0:0:0:0:30
+nserver:      E.GTLD-SERVERS.NET 192.12.94.30 2001:502:1ca1:0:0:0:0:30
+nserver:      F.GTLD-SERVERS.NET 192.35.51.30 2001:503:d414:0:0:0:0:30
+nserver:      G.GTLD-SERVERS.NET 192.42.93.30 2001:503:eea3:0:0:0:0:30
+nserver:      H.GTLD-SERVERS.NET 192.54.112.30 2001:502:8cc:0:0:0:0:30
+nserver:      I.GTLD-SERVERS.NET 192.43.172.30 2001:503:39c1:0:0:0:0:30
+nserver:      J.GTLD-SERVERS.NET 192.48.79.30 2001:502:7094:0:0:0:0:30
+nserver:      K.GTLD-SERVERS.NET 192.52.178.30 2001:503:d2d:0:0:0:0:30
+nserver:      L.GTLD-SERVERS.NET 192.41.162.30 2001:500:d937:0:0:0:0:30
+nserver:      M.GTLD-SERVERS.NET 192.55.83.30 2001:501:b1f9:0:0:0:0:30
+ds-rdata:     19718 13 2 8acbb0cd28f41250a80a491389424d341522d946b0da0c0291f2d3d771d7805a
+
+whois:        whois.verisign-grs.com
+
+status:       ACTIVE
+remarks:      Registration information: http://www.verisigninc.com
+
+created:      1985-01-01
+changed:      2023-12-07
+source:       IANA
+
+# whois.verisign-grs.com
+
+   Domain Name: ARTPRACTICAL.COM
+   Registry Domain ID: 1565984360_DOMAIN_COM-VRSN
+   Registrar WHOIS Server: whois.spaceship.com
+   Registrar URL: http://www.spaceship.com
+   Updated Date: 2025-08-13T01:24:39Z
+   Creation Date: 2009-08-18T00:11:09Z
+   Registry Expiry Date: 2026-08-18T00:11:09Z
+   Registrar: Spaceship, Inc.
+   Registrar IANA ID: 3862
+   Registrar Abuse Contact Email: abuse@spaceship.com
+   Registrar Abuse Contact Phone: +1.9854014545
+   Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited
+   Name Server: LAUNCH1.SPACESHIP.NET
+   Name Server: LAUNCH2.SPACESHIP.NET
+   DNSSEC: signedDelegation
+   DNSSEC DS Data: 25807 13 2 97127D4CC43915B6EF788035CBF0F63D9F1EA9995E51FA3F7E296EC1E3970AF4
+   URL of the ICANN Whois Inaccuracy Complaint Form: https://www.icann.org/wicf/
+>>> Last update of whois database: 2026-01-11T19:57:16Z <<<
+
+# whois.spaceship.com
+
+Domain name: artpractical.com
+Registry Domain ID: 1565984360_DOMAIN_COM-VRSN
+Registrar WHOIS Server: whois.spaceship.com
+Registrar URL: https://www.spaceship.com
+Registrar: Spaceship, Inc.
+Registrar IANA ID: 3862
+Registrar Abuse Contact Email: abuse@spaceship.com
+Registrar Abuse Contact Phone: +1.6613102107
+Reseller: Spaceship, Inc.
+Creation Date: 2009-08-18T00:11:09Z
+Updated Date: 2025-08-13T01:24:38Z
+Registrar Registration Expiration Date: 2026-08-18T00:11:09Z
+Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited
+Registry Registrant ID: 1b67561202564db2a81459908e3cc10d-SPACESH
+Registrant Name: Redacted for Privacy Purposes
+Registrant Organization: Privacy service provided by Withheld for Privacy ehf
+Registrant Street: Kalkofnsvegur 2
+Registrant City: Reykjavik
+Registrant State/Province: Capital Region
+Registrant Postal Code: 101
+Registrant Country: IS
+Registrant Phone: +354.4212434
+Registrant Phone Ext: 
+Registrant Fax: 
+Registrant Fax Ext: 
+Registrant Email: https://www.spaceship.com/domains/whois/contact/?d=artpractical.com
+Registry Tech ID: 1b67561202564db2a81459908e3cc10d-SPACESH
+Tech Name: Redacted for Privacy Purposes
+Tech Organization: Privacy service provided by Withheld for Privacy ehf
+Tech Street: Kalkofnsvegur 2
+Tech City: Reykjavik
+Tech State/Province: Capital Region
+Tech Postal Code: 101
+Tech Country: IS
+Tech Phone: +354.4212434
+Tech Phone Ext: 
+Tech Fax: 
+Tech Fax Ext: 
+Tech Email: https://www.spaceship.com/domains/whois/contact/?d=artpractical.com
+Name Server: launch2.spaceship.net
+Name Server: launch1.spaceship.net
+DNSSEC: signed
+URL of the ICANN WHOIS Data Problem Reporting System: http://wdprs.internic.net/
+>>> Last update of WHOIS database: 2026-01-11T19:57:30.27Z <<<
+

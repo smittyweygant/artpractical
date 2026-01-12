@@ -1,0 +1,32 @@
+{exp:channel:entries channel="issues|features|reviews|columns|events" disable="member_data|pagination" url_title="{embed:url_title}"}
+{if count == "1"}
+	{if channel_short_name == "issues"}
+	<em class="author">Edited by
+		{cf_issues_editor:title}
+	</em>
+	{if:elseif channel_short_name == "features"}
+	<em class="author">By
+		{cf_features_authors backspace="5"}
+			{cf_features_authors:title}, 
+		{/cf_features_authors}
+	</em>
+	{if:elseif channel_short_name == "reviews"}
+	<em class="author">By
+		{cf_reviews_authors backspace="5"}
+			{cf_reviews_authors:title}, 
+		{/cf_reviews_authors}
+	</em>
+	{if:elseif channel_short_name == "columns"}
+	<em class="author">By
+	{if "{categories show='31'}y{/categories}" == "y"}
+		{cf_columns_author_oped:title}
+	{if:else}
+		{cf_columns_authors backspace="5"}
+			{cf_columns_authors:title}, 
+		{/cf_columns_authors}
+	{/if}
+	</em>
+	{/if}
+{/if}
+
+{/exp:channel:entries}

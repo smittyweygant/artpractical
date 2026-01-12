@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html  lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0 " />
+{exp:nsm_better_meta:template 
+	url_title="{embed:url_title}"
+	title_suffix=""
+}
+	<link media="screen" rel="stylesheet" href="{site_url}assets/css/all.css?v=7" type="text/css" />
+	<link media="print" rel="stylesheet" href="{site_url}assets/css/print.css" type="text/css" />
+	<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+	<script type="text/javascript">window.jQuery || document.write('<script src="js/jquery-1.8.3.min.js"><\/script>')</script>
+	<script type="text/javascript" src="{site_url}assets/js/jquery.history.js"></script>
+	<script type="text/javascript" src="{site_url}assets/js/jquery.event.move.js"></script>
+	<script type="text/javascript" src="{site_url}assets/js/jquery.event.swipe.js"></script>
+	<script type="text/javascript" src="{site_url}assets/js/jquery.main.js?v=7"></script>
+	<!--[if IE]><script type="text/javascript" src="{site_url}assets/js/ie.js"></script><![endif]-->
+	<!--[if lt IE 9]><link rel="stylesheet" type="text/css" href="{site_url}assets/css/ie.css" /><![endif]-->
+	<!--[if lt IE 10]><link rel="stylesheet" type="text/css" href="{site_url}assets/css/ie9.css" /><![endif]-->
+</head>
+<body{if embed:page_class} class="{embed:page_class}"{/if}>
+	<header id="header" class="header-stroke-{if segment_1 == "issue" OR segment_1 == "feature"}features{if:elseif segment_1 == "column" OR segment_1 == "columns"}columns{if:elseif segment_1 == "review" OR segment_1 == "reviews-events"}reviews{if:elseif segment_1 == "event"}events{if:elseif segment_1 == "archive"}default{if:elseif segment_1 == ""}default{if:else}default{/if}">
+		<nav id="nav" class="open-close">
+			<div class="row">
+				<a href="{site_url}archive/search" class="search">search</a>
+				<a class="opener" href="#">Menu</a>
+				<strong class="logo"><a href="{site_url}">AP</a></strong>
+			</div>
+			<div class="slide">
+				<ul class="accordion">
+					<li class="publication"><a class="accord-opener" href="#">Publication</a>
+						<div class="drop">
+							<ul>
+{exp:channel:entries channel="issues" limit="1" disable="member_data|pagination" dynamic="no"}
+								<li><!--<a href="{title_permalink="issue"}">--><a href="/issue/on-being-included/">Thematic Issue</a></li>
+{/exp:channel:entries}
+{exp:navee:custom nav_title="header" wrap_type="none" start_node="1"}
+								<li><a href="{link}">{text}</a></li>
+{/exp:navee:custom}
+							</ul>
+						</div>
+					</li>
+					<li class="archive"><a class="accord-opener" href="#">Programs</a>
+						<div class="drop">
+							<ul>
+{exp:navee:custom nav_title="header" wrap_type="none" start_node="2"}
+								<li><a href="{link}">{text}</a></li>
+{/exp:navee:custom}
+							</ul>
+						</div>
+					</li>
+					<li class="events"><a class="accord-opener" href="#">Give to AP</a>
+						<div class="drop">
+							<ul>
+{exp:navee:custom nav_title="header" wrap_type="none" start_node="3"}
+								<li><a class="donate-link" href="{link}">{text}</a></li>
+{/exp:navee:custom}
+							</ul>
+						</div>
+					</li>
+					<li class="about"><a class="accord-opener" href="#">About</a>
+						<div class="drop">
+							<ul>
+{exp:navee:custom nav_title="header" wrap_type="none" start_node="4"}
+								<li><a href="{link}">{text}</a></li>
+{/exp:navee:custom}
+							</ul>
+						</div>
+					</li>
+					<li class="support"><a class="accord-opener" href="#">Participate</a>
+						<div class="drop">
+							<ul>
+{exp:navee:custom nav_title="header" wrap_type="none" start_node="5"}
+								<li><a href="{link}">{text}</a></li>
+{/exp:navee:custom}
+							</ul>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</nav>
+	</header>
+	<div id="wrapper">
+		<img src="{site_url}assets/images/logo.png" class="print-logo" alt="image description" width="43" height="43" />
+

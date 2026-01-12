@@ -1,0 +1,237 @@
+{exp:channel:entries channel="home_page" limit="1" disable="member_data|pagination"}
+
+	{embed="embeds/.global_head" url_title="{url_title}"}
+
+		<div class="slideshow home">
+			<div class="slideset">
+{cf_homep_slideshow_issues}
+				<div class="slide{if cf_homep_slideshow_issues:count == 1} active{/if}">
+					<img src="{cf_homep_slideshow_issues:cf_issues_cover:1024_576}" alt="{cf_homep_slideshow_issues:title}" />
+					<header class="slide-heading">
+						<strong class="title title-issue">Current Issue</strong>
+						<h1>
+							<a href="{site_url}issue/{cf_homep_slideshow_issues:url_title}">
+								<span>{cf_homep_slideshow_issues:cf_issues_number} /</span> {cf_homep_slideshow_issues:title}
+							</a>
+						</h1>
+						{embed="embeds/.home_slideshow_author" url_title="{cf_homep_slideshow_issues:url_title}"}
+					</header>
+					<div class="text">
+						{cf_homep_slideshow_issues:cf_issues_featured_excerpt}
+					</div>
+				</div>
+{/cf_homep_slideshow_issues}
+{cf_homep_slideshow_features}
+				<div class="slide">
+					<img src="{cf_homep_slideshow_features:cf_features_images}{if row_count == "1" AND cover == "y"}{image:1024_576}{/if}{/cf_homep_slideshow_features:cf_features_images}" alt="{cf_homep_slideshow_features:title}" />
+					<header class="slide-heading">
+						<strong class="title title-feature">Feature</strong>
+						<h1>
+							<a href="{site_url}feature/{cf_homep_slideshow_features:url_title}">
+								{cf_homep_slideshow_features:title}
+							</a>
+						</h1>
+						{embed="embeds/.home_slideshow_author" url_title="{cf_homep_slideshow_features:url_title}"}
+
+						{embed="embeds/.home_slideshow_features" entry_id="{cf_homep_slideshow_features:entry_id}"}
+					</header>
+				</div>
+{/cf_homep_slideshow_features}
+{cf_homep_slideshow_columns}
+				<div class="slide">
+					<img src="{cf_homep_slideshow_columns:cf_columns_images}{if row_count == "1" AND cover == "y"}{image:1024_576}{/if}{/cf_homep_slideshow_columns:cf_columns_images}" alt="{cf_homep_slideshow_columns:title}" />
+					<header class="slide-heading">
+						<strong class="title title-column">Column</strong>
+						<h1>
+							<a href="{site_url}column/{cf_homep_slideshow_columns:url_title}">
+								{cf_homep_slideshow_columns:title}
+							</a>
+						</h1>
+						{embed="embeds/.home_slideshow_author" url_title="{cf_homep_slideshow_columns:url_title}"}
+						<a href="{site_url}columns" class="more">More Columns &#187;</a>
+					</header>
+				</div>
+{/cf_homep_slideshow_columns}
+{cf_homep_slideshow_reviews}
+				<div class="slide">
+					<img src="{cf_homep_slideshow_reviews:cf_reviews_images}{if row_count == "1" AND cover == "y"}{image:1024_576}{/if}{/cf_homep_slideshow_reviews:cf_reviews_images}" alt="{cf_homep_slideshow_reviews:title}" />
+					<header class="slide-heading">
+						<strong class="title title-review">Review</strong>
+						<h1>
+						<h1>
+							<a href="{site_url}review/{cf_homep_slideshow_reviews:url_title}">
+							{cf_homep_slideshow_reviews:title}
+							</a>
+						</h1>
+						</h1>
+						{embed="embeds/.home_slideshow_author" url_title="{cf_homep_slideshow_reviews:url_title}"}
+						<a href="{site_url}reviews" class="more">More Reviews &#187;</a>
+					</header>
+				</div>
+{/cf_homep_slideshow_reviews}
+{cf_homep_slideshow_events}
+				<div class="slide">
+					
+					{if cf_homep_slideshow_events:cf_events_image_1}
+						<img src="{cf_homep_slideshow_events:cf_events_image_1:1024_576}" alt="{cf_homep_slideshow_events:title}" />
+					{if:else}
+						<img src="{cf_homep_slideshow_events:cf_events_images}{if row_count == "1" AND cover == "y"}{image:1024_576}{/if}{/cf_homep_slideshow_events:cf_events_images}" alt="{cf_homep_slideshow_events:title}" />
+					{/if}
+					<header class="slide-heading">
+						<strong class="title title-event">{cf_homep_slideshow_events:categories show="89"}Sponsored {/cf_homep_slideshow_events:categories}Event</strong>
+						<h1>
+							<a href="{site_url}event/{cf_homep_slideshow_events:url_title}">
+								{cf_homep_slideshow_events:title}
+							</a>
+						</h1>
+						<a href="{site_url}events" class="more">More Events &#187;</a>
+					</header>
+				</div>
+{/cf_homep_slideshow_events}
+				<div class="slide slide-text">
+					<img src="{cf_homep_slideshow_info_image}" alt=""/>
+					<div class="text">
+						<div class="twocolumns">
+							<div class="column">
+				{cf_homep_slideshow_info}
+							{if row_count == 1}
+								<h2><span>{name}</span></h2>
+								{description}
+								<a href="{link}" class="more"></a>
+							{/if}
+							{if row_count == 2}
+								<h2><span>{name}</span></h2>
+								{description}
+								<a href="{link}" class="more"></a>
+							{/if}
+				{/cf_homep_slideshow_info}
+							</div>
+
+							<div class="column">
+				{cf_homep_slideshow_info}
+							{if row_count == 3}
+								<h2><span>{name}</span></h2>
+								{description}
+								<a href="{link}" class="more"></a>
+							{/if}
+							{if row_count == 4}
+								<h2><span>{name}</span></h2>
+								{description}
+								<a href="{link}" class="more"></a>
+							{/if}
+				{/cf_homep_slideshow_info}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="pagination">
+			</div>
+		</div>
+		<div id="main">
+
+			{embed="embeds/.global_ads" category_id="75"}
+
+			<section class="posts-holder">
+				<h2>Recent</h2>
+				<div class="holder">
+
+					{cf_homep_featured show_future_entries="yes" show_expired="yes" limit="20" disable="category_fields|member_data|pagination"}
+						<article class="post">
+							{if channel == 'Features'}
+								<a href="{title_permalink="feature"}"><img src="{cf_features_images}{if row_count == "1" AND cover == "y"}{image:220_124}{/if}{/cf_features_images}" alt="{title}" width="220" height="124" /></a>
+								<em class="author">by {cf_features_authors backspace="2"}{cf_features_authors:title}, {/cf_features_authors}</em>
+								<h4><a href="{title_permalink="feature"}">{title}</a></h4>
+								<span class="type">Feature</span>
+								{cf_features_excerpt}
+								<a href="{title_permalink="feature"}">More &#187;</a>
+							{if:elseif channel == 'Reviews'}
+								<a href="{title_permalink="review"}"><img src="{cf_reviews_images}{if row_count == "1" AND cover == "y"}{image:220_124}{/if}{/cf_reviews_images}" alt="{title}" width="220" height="124" /></a>
+								<em class="author">By {cf_reviews_authors backspace="2"}{cf_reviews_authors:title}, {/cf_reviews_authors}</em>
+								<h4><a href="{title_permalink="review"}">{title}</a></h4>
+								<span class="type">Review</span>
+								<span class="type">{cf_reviews_venues}{cf_reviews_venues:title}{/cf_reviews_venues}</span>									
+								<a href="{title_permalink="review"}">More &#187;</a>
+							{if:elseif channel == 'Columns'}
+								<a href="{title_permalink="column"}"><img src="{cf_columns_images}{if row_count == "1" AND cover == "y"}{image:220_124}{/if}{/cf_columns_images}" alt="{title}" width="220" height="124" /></a>
+								<em class="author">by {cf_columns_authors backspace="2"}{cf_columns_authors:title}, {/cf_columns_authors}</em>
+								<h4><a href="{title_permalink="column"}">{title}</a></h4>
+								<span class="type">{categories show_group="4"}{category_name}{/categories}</span>
+								{cf_columns_excerpt}
+								<a href="{title_permalink="column"}">More &#187;</a>
+							{if:elseif channel == 'Issues'}
+								<a href="{title_permalink="issue"}"><img src="{cf_issues_cover:173_97}" alt="{title}" width="220" height="124" /></a>
+								<h4><a href="{title_permalink="issue"}"><span>{cf_issues_number} / </span>{title}</a></h4>
+								<span class="type">Issue</span>
+								{if cf_issues_featured_excerpt != ""}
+									{cf_issues_featured_excerpt}
+								{if:else}
+								{exp:eehive_hacksaw words = "85" append="&hellip;" allow="<p><b><em>"}
+									{cf_issues_description}
+								{/exp:eehive_hacksaw}
+								{/if}
+								<h4><a href="{title_permalink="issue"}" class="more">Go to issue »</a></h4>
+							{/if}
+						</article>
+					{/cf_homep_featured}
+				</div>
+			</section>
+
+				
+			
+						<!--<div id="tab2">
+							<ul class="thumbs-list">
+<script type="text/javascript">
+	var limit = 50;
+	var url = 'https://artpracticalsf.tumblr.com';
+	var currentCount = 0;
+
+	$.getJSON(url+'/api/read/json?num='+limit+'&callback=?', function(data) {
+		$.each(data.posts, function(i,posts){
+			if(currentCount <= 5) {
+				if(posts.type == 'regular'){
+					displayTextPost(posts);
+				} else {
+					return;
+				}
+			};
+
+		});
+	});
+
+	function displayTextPost(posts){
+		if(posts == null) return;
+		$('.thumbs-list').append('<li><a href="'+posts['url']+'" target="_blank">'+posts['regular-title']+"</a></li>");
+		currentCount++;
+	}
+</script>
+							</ul>
+							<a href="https://artpracticalsf.tumblr.com" class="more">Visit our Tumblr »</a>
+						</div>-->
+				
+
+
+<!-- Facebook Pixel Code -->
+<script>
+ !function(f,b,e,v,n,t,s)
+ {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+ n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+ if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+ n.queue=[];t=b.createElement(e);t.async=!0;
+ t.src=v;s=b.getElementsByTagName(e)[0];
+ s.parentNode.insertBefore(t,s)}(window, document,'script',
+ 'https://connect.facebook.net/en_US/fbevents.js');
+ fbq('init', '452598151894498');
+ fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+ src="https://www.facebook.com/tr?id=452598151894498&ev=PageView&noscript=1
+https://www.facebook.com/tr?id=452598151894498&ev=PageView&noscript=1
+"
+/></noscript>
+<!-- End Facebook Pixel Code -->
+
+
+	{embed="embeds/.global_foot"}
+
+{/exp:channel:entries}

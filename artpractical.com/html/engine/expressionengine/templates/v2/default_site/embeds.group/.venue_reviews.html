@@ -1,0 +1,13 @@
+{exp:channel:entries 
+	channel="reviews" 
+	show_future_entries="yes" 
+	limit="1" 
+	url_title="{embed:url_title}"
+	disable="member_data|pagination"
+	dynamic="no"}
+	<em class="author">By
+		{cf_reviews_authors backspace="5"}
+			{cf_reviews_authors:title}, 
+		{/cf_reviews_authors}
+	</em>
+{/exp:channel:entries}

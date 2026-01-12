@@ -1,0 +1,274 @@
+{preload_replace:my_channel="issues"}
+{preload_replace:my_template_group="artpractical"}
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset={charset}">
+{exp:nsm_better_meta:template
+	title="Past"
+}
+<link rel='stylesheet' type='text/css' media='screen' href='{site_url}screen/'>
+{embed="artpractical/scripts"}
+</head>
+
+<body id="bodyPast">
+<div id="wrapper">
+	<div id="header">
+		{embed="artpractical/navigation"}
+	</div>
+	{embed="artpractical/precontent"}
+	<div id="main">
+
+		<div id="content">
+			<div id="colOne">
+				<div id="panelIssuePrevious" class="panelIssue">			
+					{exp:channel:entries channel="{my_channel}" orderby="date" sort="desc" limit="1" offset="1" disable="categories|category_fields|member_data"}
+						<h2><a href="{title_permalink='issue'}">Previous Issue</a></h2>
+						<h3><a href="{title_permalink='issue'}"><span>{issueNumber} /</span> {title}</a></h3>
+						<a href="{title_permalink='issue'}"><img src="{issueImage}" alt="{title}"></a>
+						{issueDescription}
+					{/exp:channel:entries}
+				</div>
+			</div>
+			<!-- #colOne -->
+
+			<div id="colTwo">
+				<h2><a href="{site_url}shotgun_review_archive" onclick="target='newwindow'"><img src="{site_url}images/shotgun-review.gif" alt="Shotgun Review"></a></h2>
+				<p>
+					Shotgun Review was founded in 2005. Most of our current regular contributors began their relationship with Art Practical as writers for Shotgun Review. Since October 2009, all shotgun reviews have appeared as part of the issues for Art Practical, but you can see the site's archive here.
+				</p>
+				<div class="panelEvents">
+					{exp:channel:entries limit="5" channel="srArchive" disable="categories|category_fields|member_data"}	
+						<div class="event">
+							<h4><a href="{title_permalink="shotgun_review_past"}">{title}</a></h4>
+							<h5 class="eventPeople">by {srArchiveAuthor}</h5>
+							<h5>{srArchiveVenue}</h5>
+							<h5>{entry_date format="%M %d %Y"}</h5>
+						</div>
+					{/exp:channel:entries}
+				</div>
+			</div>
+			<!-- #colTwo -->
+			<div id="secondary">
+				<div class="wrapH2">
+					<h2>Back Issues</h2>
+					<!-- AddThis Button BEGIN -->
+					<div class="addthis_toolbox addthis_default_style">
+						<a href="http://www.addthis.com/bookmark.php?v=250&amp;username=xa-4bd0b41629c3747a" class="addthis_button_compact">Share</a>
+					</div>
+					<script type="text/javascript" src="http://s7.addthis.com/js/250/addthis_widget.js#username=xa-4bd0b41629c3747a"></script>
+					<!-- AddThis Button END -->		
+				</div>
+				{exp:channel:entries channel="{my_channel}" orderby="date" sort="desc" limit="5" offset="2" disable="categories|category_fields|member_data" paginate="bottom"}
+					<div class="panelPast">
+						
+						<h3><a href="{title_permalink='issue'}"><span>{issueNumber} /</span> {title}</a></h3>
+						<a href="{title_permalink='issue'}"><img src="{issueImage}" alt="{title}"></a>
+						<div>
+
+							{issueFeatureOne}
+								<h4>Features</h4>
+									<h4><a href="{issueFeatureOne:title_permalink='feature''}">{issueFeatureOne:title}</a></h4>
+								{if issueFeatureOne:no_results}
+								{/if}
+							{/issueFeatureOne}
+							{issueFeatureTwo}
+								<h4><a href="{issueFeatureTwo:title_permalink='feature''}">{issueFeatureTwo:title}</a></h4>
+								{if issueFeatureTwo:no_results}
+								{/if}
+							{/issueFeatureTwo}
+							{issueFeatureThree}
+								<h4><a href="{issueFeatureThree:title_permalink='feature''}">{issueFeatureThree:title}</a></h4>
+								{if issueFeatureThree:no_results}
+								{/if}
+							{/issueFeatureThree}
+							{issueFeatureFour}
+								<h4><a href="{issueFeatureFour:title_permalink='feature''}">{issueFeatureFour:title}</a></h4>
+								{if issueFeatureFour:no_results}
+								{/if}
+							{/issueFeatureFour}
+							{issueFeatureFive}
+								<h4><a href="{issueFeatureFive:title_permalink='feature''}">{issueFeatureFive:title}</a></h4>
+								{if issueFeatureFive:no_results}
+								{/if}
+							{/issueFeatureFive}
+							{issueFeatureSix}
+								<h4><a href="{issueFeatureSix:title_permalink='feature''}">{issueFeatureSix:title}</a></h4>
+								{if issueFeatureSix:no_results}
+								{/if}
+							{/issueFeatureSix}
+							{issueFeatureSeven}
+								<h4><a href="{issueFeatureSeven:title_permalink='feature''}">{issueFeatureSeven:title}</a></h4>
+								{if issueFeatureSeven:no_results}
+								{/if}
+							{/issueFeatureSeven}
+							{issueFeatureEight}
+								<h4><a href="{issueFeatureEight:title_permalink='feature''}">{issueFeatureEight:title}</a></h4>
+								{if issueFeatureEight:no_results}
+								{/if}
+							{/issueFeatureEight}
+							{issueFeatureNine}
+								<h4><a href="{issueFeatureNine:title_permalink='feature''}">{issueFeatureNine:title}</a></h4>
+								{if issueFeatureNine:no_results}
+								{/if}
+							{/issueFeatureNine}
+							{issueFeatureTen}
+								<h4><a href="{issueFeatureTen:title_permalink='feature''}">{issueFeatureTen:title}</a></h4>
+								{if issueFeatureTen:no_results}
+								{/if}
+							{/issueFeatureTen}
+							{if issueProfileOne != "0"}
+								<h4>Profiles and Reviews</h4>
+							{/if}
+							{issueProfileOne}
+									<h4><a href="{issueProfileOne:title_permalink='profile''}">{issueProfileOne:title}</a></h4>
+								{if issueProfileOne:no_results}
+								{/if}
+							{/issueProfileOne}
+							{if issueReviewOne != "0"}
+								<h4>Reviews</h4>
+							{/if}
+							{issueReviewOne}
+									<h4><a href="{issueReviewOne:title_permalink='review''}">{issueReviewOne:title}</a></h4>
+								{if issueReviewOne:no_results}
+								{/if}
+							{/issueReviewOne}
+							{issueReviewTwo}
+								<h4><a href="{issueReviewTwo:title_permalink='review''}">{issueReviewTwo:title}</a></h4>
+								{if issueReviewTwo:no_results}
+								{/if}
+							{/issueReviewTwo}				
+							{issueReviewThree}
+								<h4><a href="{issueReviewThree:title_permalink='review''}">{issueReviewThree:title}</a></h4>
+								{if issueReviewThree:no_results}
+								{/if}
+							{/issueReviewThree}
+							{issueReviewFour}
+								<h4><a href="{issueReviewFour:title_permalink='review''}">{issueReviewFour:title}</a></h4>
+								{if issueReviewFour:no_results}
+								{/if}
+							{/issueReviewFour}
+							{issueReviewFive}
+								<h4><a href="{issueReviewFive:title_permalink='review''}">{issueReviewFive:title}</a></h4>
+								{if issueReviewFive:no_results}
+								{/if}
+							{/issueReviewFive}
+							{issueReviewSix}
+								<h4><a href="{issueReviewSix:title_permalink='review''}">{issueReviewSix:title}</a></h4>
+								{if issueReviewSix:no_results}
+								{/if}
+							{/issueReviewSix}
+							{issueReviewSeven}
+								<h4><a href="{issueReviewSeven:title_permalink='review''}">{issueReviewSeven:title}</a></h4>
+								{if issueReviewSeven:no_results}
+								{/if}
+							{/issueReviewSeven}	
+							{issueReviewEight}
+								<h4><a href="{issueReviewEight:title_permalink='review''}">{issueReviewEight:title}</a></h4>
+								{if issueReviewEight:no_results}
+								{/if}
+							{/issueReviewEight}													
+
+							{issueShotgunOne}
+							<h4>Shotgun Reviews</h4>
+								<h4><a href="{issueShotgunOne:title_permalink='shotgun_review''}">{issueShotgunOne:title}</a></h4>
+								{if issueShotgunOne:no_results}
+								{/if}
+							{/issueShotgunOne}
+							{issueShotgunTwo}
+								<h4><a href="{issueShotgunTwo:title_permalink='shotgun_review''}">{issueShotgunTwo:title}</a></h4>
+								{if issueShotgunTwo:no_results}
+								{/if}
+							{/issueShotgunTwo}
+							{issueShotgunThree}
+								<h4><a href="{issueShotgunThree:title_permalink='shotgun_review''}">{issueShotgunThree:title}</a></h4>
+								{if issueShotgunThree:no_results}
+								{/if}
+							{/issueShotgunThree}
+							{issueShotgunFour}
+								<h4><a href="{issueShotgunFour:title_permalink='shotgun_review''}">{issueShotgunFour:title}</a></h4>
+								{if issueShotgunFour:no_results}
+								{/if}
+							{/issueShotgunFour}
+							{issueShotgunFive}
+								<h4><a href="{issueShotgunFive:title_permalink='shotgun_review''}">{issueShotgunFive:title}</a></h4>
+								{if issueShotgunFive:no_results}
+								{/if}
+							{/issueShotgunFive}
+							{issueShotgunSix}
+								<h4><a href="{issueShotgunSix:title_permalink='shotgun_review''}">{issueShotgunSix:title}</a></h4>
+								{if issueShotgunSix:no_results}
+								{/if}
+							{/issueShotgunSix}
+							{issueShotgunSeven}
+								<h4><a href="{issueShotgunSeven:title_permalink='shotgun_review''}">{issueShotgunSeven:title}</a></h4>
+								{if issueShotgunSeven:no_results}
+								{/if}
+							{/issueShotgunSeven}
+							{issueShotgunEight}
+								<h4><a href="{issueShotgunEight:title_permalink='shotgun_review''}">{issueShotgunEight:title}</a></h4>
+								{if issueShotgunEight:no_results}
+								{/if}
+							{/issueShotgunEight}
+							{issueShotgunNine}
+								<h4><a href="{issueShotgunNine:title_permalink='shotgun_review''}">{issueShotgunNine:title}</a></h4>
+								{if issueShotgunNine:no_results}
+								{/if}
+							{/issueShotgunNine}
+							{issueShotgunTen}
+								<h4><a href="{issueShotgunTen:title_permalink='shotgun_review''}">{issueShotgunTen:title}</a></h4>
+								{if issueShotgunTen:no_results}
+								{/if}
+							{/issueShotgunTen}
+							{issueShotgunEleven}
+								<h4><a href="{issueShotgunEleven:title_permalink='shotgun_review''}">{issueShotgunEleven:title}</a></h4>
+								{if issueShotgunEleven:no_results}
+								{/if}
+							{/issueShotgunEleven}
+							{issueShotgunTwelve}
+								<h4><a href="{issueShotgunTwelve:title_permalink='shotgun_review''}">{issueShotgunTwelve:title}</a></h4>
+								{if issueShotgunTwelve:no_results}
+								{/if}
+							{/issueShotgunTwelve}
+							{issueShotgunThirteen}
+								<h4><a href="{issueShotgunThirteen:title_permalink='shotgun_review''}">{issueShotgunThirteen:title}</a></h4>
+								{if issueShotgunThirteen:no_results}
+								{/if}
+							{/issueShotgunThirteen}
+							{issueShotgunFourteen}
+								<h4><a href="{issueShotgunFourteen:title_permalink='shotgun_review''}">{issueShotgunFourteen:title}</a></h4>
+								{if issueShotgunFourteen:no_results}
+								{/if}
+							{/issueShotgunFourteen}
+							{issueShotgunFifteen}
+								<h4><a href="{issueShotgunFifteen:title_permalink='shotgun_review''}">{issueShotgunFifteen:title}</a></h4>
+								{if issueShotgunFifteen:no_results}
+								{/if}
+							{/issueShotgunFifteen}
+							{issueShotgunSixteen}
+								<h4><a href="{issueShotgunSixteen:title_permalink='shotgun_review''}">{issueShotgunSixteen:title}</a></h4>
+								{if issueShotgunSixteen:no_results}
+								{/if}
+							{/issueShotgunSixteen}
+						</div>
+					</div>
+					{paginate}
+						<p class="pagination">Page {current_page} of {total_pages} pages {pagination_links}</p>
+					{/paginate}
+				{/exp:channel:entries}
+			</div>
+
+
+		</div>	
+		<!-- #content -->
+		{embed="artpractical/sidebar"}
+
+	</div>
+	<!-- #main -->
+	{embed="artpractical/footer"}
+
+</div>
+<!-- #wrapper -->
+</body>
+</html>

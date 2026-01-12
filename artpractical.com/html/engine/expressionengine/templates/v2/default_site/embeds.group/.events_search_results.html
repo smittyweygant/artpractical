@@ -1,0 +1,58 @@
+			<input type="hidden" id="search-events-result-url" value="{current_url}" />
+
+<?php //No EE Conditional Tags in this version
+
+$segment = "{embed:segment}";
+
+if($segment && !preg_match("/^P\d+$/i", $segment)){
+
+?>
+						{exp:low_search:results query="{embed:segment}" collection="events" limit="20" paginate="bottom" sortby="cf_events_dates:end" sort="asc"}
+						
+							{if no_results}		
+								<header>
+									<h2>No Results</h2>
+									<a href="{site_url}event/post" class="more">Post an Event »</a>
+								</header>
+								<div>Looks like none of our Events fit those criteria. Try a different set of Filters or use our Search option.</div>
+							{/if}
+						
+							{if count ==  1}
+								<header>
+									<h2>Results</h2>
+									<a href="{site_url}event/post" class="more">Post an Event »</a>
+								</header>
+								<div class="results-list">
+							{/if}
+									{s_events_search_results_item}
+							{if count == total_results}
+									{s_archive_pagination}
+								</div>
+							{/if}
+						{/exp:low_search:results}
+
+<?php } else { ?>
+						{exp:low_search:results collection="events" limit="20" paginate="bottom" events_range="onview" sortby="cf_events_dates:end" sort="asc"}
+						
+							{if no_results}		
+								<header>
+									<h2>No Results</h2>
+									<a href="{site_url}event/post" class="more">Post an Event »</a>
+								</header>
+								<div>Looks like none of our Events fit those criteria. Try a different set of Filters or use our Search option.</div>
+							{/if}
+						
+							{if count ==  1}
+								<header>
+									<h2>Results</h2>
+									<a href="{site_url}event/post" class="more">Post an Event »</a>
+								</header>
+								<div class="results-list">
+							{/if}
+									{s_events_search_results_item}
+							{if count == total_results}
+									{s_archive_pagination}
+								</div>
+							{/if}
+						{/exp:low_search:results}
+<?php } ?>

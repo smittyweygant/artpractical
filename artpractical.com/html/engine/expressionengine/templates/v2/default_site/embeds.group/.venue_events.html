@@ -1,0 +1,36 @@
+{exp:low_search:results child:cf_events_venues="{embed:entry_id}" collection="events" orderby="cf_events_dates:end" sort="desc" limit="500"}
+
+	{if count == "1"}
+		<h2>Events</h2>
+		<div class="carousel2" data-number-items="24" data-tablet-number-items="18" data-mobile-number-items="3">
+			<div class="mask">
+				<div class="slideset">
+					<div class="slide">
+						<ul>
+	{/if}
+							<li>
+								<h3><a href="{path='event'}/{url_title}">{title}</a></h3>
+								<span class="dates">
+									{cf_events_dates:start_date format="%n/%j/%Y"} - 
+									{cf_events_dates:end_date format="%n/%j/%Y"}
+								</span>
+								<em class="type">
+{exp:gwcode_categories entry_id="{entry_id}" style="linear" group_id="5"}
+{cat_name}
+{/exp:gwcode_categories}
+								</em>
+							</li>
+	{if count == total_results}
+						</ul>
+					</div>
+				</div>
+			</div>
+			<ul class="pagination">
+				<li><a class="first" href="#">first</a></li>
+				<li><a class="prev" href="#">prev</a></li>
+				<li><a class="next" href="#">next</a></li>
+				<li><a class="last" href="#">last</a></li>
+			</ul>
+		</div>
+	{/if}
+{/exp:low_search:results}

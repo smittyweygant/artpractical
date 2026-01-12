@@ -1,0 +1,35 @@
+			<section class="carousel-holder col-carousel" id="carousel-columns">
+				<header>
+					<h3>Our Columns</h3>
+				</header>
+				<div class="carousel">
+					<div class="mask">
+						<div class="slideset  tabset2">
+{exp:gwcode_categories group_id="4" style="linear"}
+							<div class="slide">
+								<a href="#" rel="#tab{count}" class="visual{if count=="1"} active{/if}"><img src="{cat_image}" alt="image description" width="173" height="97" /></a>
+								<div class="text">
+									<h4><a href="#"{if count=="1"} class="active"{/if} rel="#tab{count}">{cat_name}</a></h4>
+								</div>
+							</div>
+{/exp:gwcode_categories}
+						</div>
+					</div>
+					<a class="btn-prev" href="#">Previous</a>
+					<a class="btn-next" href="#">Next</a>
+				</div>
+			</section>
+			<section class="content-holder tab-content carousel-tab-content">
+{exp:gwcode_categories group_id="4" style="linear" custom_fields="yes"}
+				<div id="tab{count}">
+					<article class="post">
+						<h2>{cat_name}</h2>
+						<em class="author">By {edited}</em>
+						<p>{cat_description}</p>
+					</article>
+					{embed="embeds/.category_entries" channel="columns" category_id="{cat_id}"}
+
+				</div>
+{/exp:gwcode_categories}
+
+			</section>

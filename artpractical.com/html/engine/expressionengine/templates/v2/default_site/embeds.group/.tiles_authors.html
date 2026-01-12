@@ -1,0 +1,21 @@
+<em class="author">
+{exp:channel:entries 
+	channel="{embed:channel}" 
+	disable="member_data|pagination" 
+	url_title="{embed:url_title}" 
+	dynamic="no"}
+
+{if embed:channel == "features"}
+	By {cf_features_authors backspace="2"}{cf_features_authors:title}, {/cf_features_authors}
+{/if}
+
+{if embed:channel == "columns"}
+	By {cf_columns_authors backspace="2"}{cf_columns_authors:title}, {/cf_columns_authors}
+{/if}
+
+{if embed:channel == "reviews"}
+	By {cf_reviews_authors backspace="2"}{cf_reviews_authors:title}, {/cf_reviews_authors}
+{/if}
+
+{/exp:channel:entries}
+</em>
