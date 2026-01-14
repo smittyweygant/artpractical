@@ -47,10 +47,16 @@ String.prototype.padLeft = function(l, p){
 
 function loadGoogleMapsService(){ //Only if it's needed
 	var script = document.createElement('script');
+	var apiKey = window.AP_CONFIG && window.AP_CONFIG.googleMapsApiKey;
+	
+	if (!apiKey) {
+		console.warn('Google Maps API key not configured. Set window.AP_CONFIG.googleMapsApiKey');
+		return;
+	}
 
 	script.type = 'text/javascript';
 	script.src = 'https://maps.googleapis.com/maps/api/js?'; //source file
-	script.src += 'key=AIzaSyAyImXskQ3dMqxoLvqL5jsfN4HhLkta9ws&'; //api_key
+	script.src += 'key=' + apiKey + '&'; //api_key from config
 	script.src += 'callback=initGoogleMapsService'; //callback
 	
 	document.body.appendChild(script);
